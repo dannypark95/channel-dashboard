@@ -26,7 +26,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; background: var(--page); color: var(--ink);
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
-main { max-width: 1280px; margin: 0 auto; padding: 14px 14px 96px; }
+main { max-width: 1480px; margin: 0 auto; padding: 14px 14px 96px; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 6px; }
 h1 { font-size: 19px; margin: 0; }
 h2 { font-size: 15px; margin: 0; }
@@ -46,9 +46,9 @@ button.quiet { border-color: transparent; background: transparent; }
 
 .bar { position: sticky; top: 0; z-index: 5; background: var(--page); margin: 0 -14px 12px; padding: 8px 14px;
   border-bottom: 1px solid var(--border); display: grid; gap: 8px; }
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--grid); border-radius: 12px; padding: 4px; }
-.tabs button { border: 0; background: transparent; padding: 6px 2px; min-height: 44px; border-radius: 9px; line-height: 1.2;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12.5px; color: var(--ink2); }
+.tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: var(--grid); border-radius: 12px; padding: 4px; }
+.tabs button { border: 0; background: transparent; padding: 6px 1px; min-height: 52px; border-radius: 9px; line-height: 1.15;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; font-size: 11.5px; color: var(--ink2); text-align: center; }
 .tabs button b { font-size: 16px; color: var(--ink); }
 .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
 .tools { display: flex; gap: 8px; }
@@ -85,8 +85,10 @@ dialog::backdrop { background: rgba(0,0,0,0.5); }
 .sheet-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: var(--page); border-bottom: 1px solid var(--border); }
 .sheet { padding: 14px 16px calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 16px; }
 .sheet h2 { font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
-.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.seg button { padding: 6px 2px; font-size: 12.5px; line-height: 1.2; }
+.seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.seg button { padding: 6px 1px; font-size: 11.5px; line-height: 1.2; }
+.fb { width: 100%; min-height: 96px; padding: 10px 12px; font-size: 16px; line-height: 1.5; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); resize: vertical; }
+video { width: 100%; max-height: 72vh; border-radius: 10px; background: #000; display: block; }
 .checks { display: flex; flex-wrap: wrap; gap: 6px; }
 .checks button { border-radius: 999px; padding: 6px 12px; min-height: 36px; font-size: 13px; }
 .block { display: grid; gap: 6px; }
@@ -108,7 +110,8 @@ form.edit textarea.tall { min-height: 200px; }
   .bar { grid-template-columns: minmax(220px, 320px) 1fr; align-items: center; }
   .tabs { display: none; }
   .chips { margin: 0; padding: 0; flex-wrap: wrap; }
-  .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .seg button { font-size: 12.5px; }
   .col { display: block; background: var(--grid); border-radius: 12px; padding: 10px; min-height: 140px; }
   .col.over { outline: 2px dashed var(--axis); }
   .col-head { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 4px 8px; }
@@ -133,7 +136,7 @@ form.edit textarea.tall { min-height: 200px; }
 "use strict";
 const REPO = "dannypark95/channel-board-data", FILE = "board.json";
 const API = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
-const STATUSES = [["idea", "Ideas"], ["production", "In production"], ["ready", "Ready to upload"], ["uploaded", "Uploaded"]];
+const STATUSES = [["idea", "Ideas"], ["production", "In production"], ["review", "In review"], ["ready", "Ready to upload"], ["uploaded", "Uploaded"]];
 const STEPS = [["route", "경로 계산"], ["render", "렌더"], ["script", "대본"], ["voice", "보이스"], ["caption", "자막·캡션"], ["meta", "제목·설명"], ["upload", "업로드"]];
 const EFFORT = { easy: "바로 가능", medium: "추가 작업", hard: "검증·데이터 필요" };
 const params = new URLSearchParams(location.search);
@@ -238,6 +241,32 @@ function block(label, text, opts = {}) {
     el("p", { class: "text" + (opts.big ? " big" : "") }, text));
 }
 
+function videoBlock(c) {
+  if (!c.video) return null;
+  const btn = el("button", { class: "primary", onclick: async () => {
+    btn.disabled = true; btn.textContent = "Loading video…";
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${c.video}`,
+        { headers: { ...headers(), Accept: "application/vnd.github.raw+json" } });
+      if (!r.ok) throw new Error("GitHub returned " + r.status);
+      const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "video/mp4" }));
+      btn.replaceWith(el("video", { src: url, controls: "", playsinline: "", preload: "metadata" }));
+    } catch (e) { btn.disabled = false; btn.textContent = `Could not load: ${e.message}. Tap to retry`; }
+  } }, "▶ Play video" + (c.videoMb ? ` (${c.videoMb} MB)` : ""));
+  return el("div", { class: "block" }, el("h3", null, "Video" + (c.videoNote ? " · " + c.videoNote : "")), btn);
+}
+
+function feedbackBlock(c) {
+  if (!c.video && (c.status === "idea" || c.status === "uploaded") && !c.feedback) return null;
+  const ta = el("textarea", { class: "fb", placeholder: "What should change? This is saved on the card." });
+  ta.value = c.feedback || "";
+  const btn = el("button", { onclick: () => {
+    c.feedback = ta.value.trim(); touch(c); save(`Feedback: ${c.title}`);
+    btn.textContent = "Saved"; setTimeout(() => { btn.textContent = "Save"; }, 1500);
+  } }, "Save");
+  return el("div", { class: "block" }, el("div", { class: "block-head" }, el("h3", null, "Review feedback"), btn), ta);
+}
+
 function viewCard(c) {
   const dlg = $("dlg");
   const star = el("button", { class: "quiet", "aria-label": "Priority", onclick: () => { c.star = !c.star; touch(c); save(`Star: ${c.title}`); viewCard(c); } }, c.star ? "★" : "☆");
@@ -261,6 +290,8 @@ function viewCard(c) {
       meta(c) ? el("div", null, meta(c)) : null,
       planned ? el("div", { class: "muted small" }, planned) : null,
       c.url ? el("div", null, el("a", { href: c.url, target: "_blank", rel: "noopener" }, "Open video")) : null),
+    videoBlock(c),
+    feedbackBlock(c),
     el("div", { class: "block" }, el("h3", null, "Stage"), seg),
     el("div", { class: "block" }, el("h3", null, `Checklist ${doneCount(c)}/${STEPS.length}`), checks),
     block("To do", c.todo),
@@ -393,11 +424,13 @@ function renderBody() {
         el("div", { class: "card-top muted small" },
           el("span", { class: "chan" }, key(c.channel), chanTitle(c.channel)), el("span", { class: "spacer" }),
           c.star ? el("span", { class: "star", "aria-label": "Priority" }, "★") : null,
+          c.video ? el("span", { class: "pill" }, "▶ video") : null,
           id === "idea" ? (c.effort ? el("span", { class: "pill" }, EFFORT[c.effort] || c.effort) : null)
                         : el("span", { class: "pill" }, id === "uploaded" ? "Done" : `${n}/${STEPS.length}`)),
         el("div", { class: "title" }, c.title),
         meta(c) ? el("div", { class: "small" }, meta(c)) : null,
-        c.todo ? el("div", { class: "small clamp", style: "margin-top:4px" }, "To do: " + c.todo)
+        c.feedback ? el("div", { class: "small clamp", style: "margin-top:4px" }, "Feedback: " + c.feedback)
+          : c.todo ? el("div", { class: "small clamp", style: "margin-top:4px" }, "To do: " + c.todo)
                : c.hook ? el("div", { class: "muted small clamp", style: "margin-top:4px" }, c.hook) : null,
         c.planned ? el("div", { class: "muted small", style: "margin-top:4px" }, "Planned " + c.planned) : null);
       node.addEventListener("keydown", e => { if (e.key === "Enter") viewCard(c); });
