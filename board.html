@@ -88,6 +88,9 @@ dialog::backdrop { background: rgba(0,0,0,0.5); }
 .seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
 .seg button { padding: 6px 1px; font-size: 11.5px; line-height: 1.2; }
 .fb { width: 100%; min-height: 96px; padding: 10px 12px; font-size: 16px; line-height: 1.5; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); resize: vertical; }
+.msg { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; margin-right: 28px; }
+.msg.claude { background: var(--grid); margin: 0 0 0 28px; }
+.msg p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 video { width: 100%; max-height: 72vh; border-radius: 10px; background: #000; display: block; }
 .checks { display: flex; flex-wrap: wrap; gap: 6px; }
 .checks button { border-radius: 999px; padding: 6px 12px; min-height: 36px; font-size: 13px; }
@@ -257,14 +260,20 @@ function videoBlock(c) {
 }
 
 function feedbackBlock(c) {
-  if (!c.video && (c.status === "idea" || c.status === "uploaded") && !c.feedback) return null;
-  const ta = el("textarea", { class: "fb", placeholder: "What should change? This is saved on the card." });
-  ta.value = c.feedback || "";
-  const btn = el("button", { onclick: () => {
-    c.feedback = ta.value.trim(); touch(c); save(`Feedback: ${c.title}`);
-    btn.textContent = "Saved"; setTimeout(() => { btn.textContent = "Save"; }, 1500);
-  } }, "Save");
-  return el("div", { class: "block" }, el("div", { class: "block-head" }, el("h3", null, "Review feedback"), btn), ta);
+  const thread = c.thread || [];
+  const day = at => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const ta = el("textarea", { class: "fb", placeholder: "Write feedback for Claude. Mention the part you mean, for example: script line 4, title, ending." });
+  const send = el("button", { class: "primary", onclick: () => {
+    const text = ta.value.trim();
+    if (!text) return ta.focus();
+    c.thread = [...thread, { who: "you", text, at: new Date().toISOString() }];
+    touch(c); save(`Feedback: ${c.title}`); viewCard(c);
+  } }, "Send");
+  return el("div", { class: "block" },
+    el("h3", null, "Feedback" + (thread.length ? ` (${thread.length})` : "")),
+    ...thread.map(m => el("div", { class: "msg" + (m.who === "claude" ? " claude" : "") },
+      el("div", { class: "muted small" }, `${m.who === "claude" ? "Claude" : "You"} · ${day(m.at)}`), el("p", null, m.text))),
+    ta, el("div", { style: "display:flex;justify-content:flex-end" }, send));
 }
 
 function viewCard(c) {
@@ -291,7 +300,7 @@ function viewCard(c) {
       planned ? el("div", { class: "muted small" }, planned) : null,
       c.url ? el("div", null, el("a", { href: c.url, target: "_blank", rel: "noopener" }, "Open video")) : null),
     videoBlock(c),
-    feedbackBlock(c),
+    c.video ? feedbackBlock(c) : null,
     el("div", { class: "block" }, el("h3", null, "Stage"), seg),
     el("div", { class: "block" }, el("h3", null, `Checklist ${doneCount(c)}/${STEPS.length}`), checks),
     block("To do", c.todo),
@@ -299,8 +308,11 @@ function viewCard(c) {
     block("Why this idea", c.why),
     block("Local facts", c.facts),
     block("Script", c.script, { copy: true, big: true }),
-    block("Upload title, description, hashtags", c.caption, { copy: true }),
-    block("Notes", c.notes));
+    block("Script in Korean", c.scriptKo),
+    block("Video title", c.ytTitle, { copy: true }),
+    block("Video description", c.ytDesc, { copy: true }),
+    block("Notes", c.notes),
+    c.video ? null : feedbackBlock(c));
   dlg.replaceChildren(top, sheet);
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
@@ -331,7 +343,9 @@ function editCard(card) {
     f("why", "Why this idea", "textarea", "wide"),
     f("facts", "Local facts", "textarea", "wide"),
     f("script", "Script", "textarea", "tall"),
-    f("caption", "Upload title, description, hashtags", "textarea", "wide"),
+    f("scriptKo", "Script in Korean (translation)", "textarea", "tall"),
+    f("ytTitle", "Video title", "text", "wide"),
+    f("ytDesc", "Video description", "textarea", "wide"),
     f("todo", "To do", "textarea", "wide"),
     f("planned", "Planned upload date", "date"), f("url", "Video link", "url"),
     f("notes", "Notes", "textarea", "wide"));
@@ -429,7 +443,8 @@ function renderBody() {
                         : el("span", { class: "pill" }, id === "uploaded" ? "Done" : `${n}/${STEPS.length}`)),
         el("div", { class: "title" }, c.title),
         meta(c) ? el("div", { class: "small" }, meta(c)) : null,
-        c.feedback ? el("div", { class: "small clamp", style: "margin-top:4px" }, "Feedback: " + c.feedback)
+        (c.thread || []).length ? el("div", { class: "small clamp", style: "margin-top:4px" },
+            (c.thread.at(-1).who === "claude" ? "Claude replied: " : "Your feedback: ") + c.thread.at(-1).text)
           : c.todo ? el("div", { class: "small clamp", style: "margin-top:4px" }, "To do: " + c.todo)
                : c.hook ? el("div", { class: "muted small clamp", style: "margin-top:4px" }, c.hook) : null,
         c.planned ? el("div", { class: "muted small", style: "margin-top:4px" }, "Planned " + c.planned) : null);
