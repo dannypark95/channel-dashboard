@@ -68,13 +68,19 @@ def fetch_channel(handle, key):
     }
 
     uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, page = [], None
     try:
-        pl = get("playlistItems", key, part="contentDetails", playlistId=uploads, maxResults=10)
-        ids = [i["contentDetails"]["videoId"] for i in pl.get("items", [])]
+        while len(ids) < 200:
+            extra = {"pageToken": page} if page else {}
+            pl = get("playlistItems", key, part="contentDetails", playlistId=uploads, maxResults=50, **extra)
+            ids += [i["contentDetails"]["videoId"] for i in pl.get("items", [])]
+            page = pl.get("nextPageToken")
+            if not page:
+                break
     except RuntimeError:
-        ids = []  # a channel with no uploads has no playlist yet
-    if ids:
-        vids = get("videos", key, part="snippet,statistics", id=",".join(ids))
+        pass  # a channel with no uploads has no playlist yet
+    for start in range(0, len(ids), 50):
+        vids = get("videos", key, part="snippet,statistics", id=",".join(ids[start:start + 50]))
         for v in vids.get("items", []):
             s = v["statistics"]
             out["recent"].append({

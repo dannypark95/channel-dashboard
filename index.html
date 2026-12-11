@@ -74,6 +74,18 @@ td a { color: inherit; }
 .comment { padding: 9px 0; border-bottom: 1px solid var(--grid); }
 .comment p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .empty { padding: 28px 0; text-align: center; color: var(--ink2); }
+.money { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px 32px; margin-top: 12px; }
+.meter { margin-top: 10px; }
+.meter-top { display: flex; justify-content: space-between; gap: 10px; }
+.meter-top b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.track { position: relative; height: 8px; border-radius: 4px; background: var(--grid); margin: 5px 0 20px; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--ink2); }
+.tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
+.tick span, .goal { position: absolute; top: 14px; white-space: nowrap; font-size: 11px; color: var(--ink2); }
+.tick span { left: 50%; transform: translateX(-50%); }
+.goal { right: 0; }
+.note { margin-top: 2px; }
+.dotmark { cursor: default; outline: none; }
 footer { margin-top: 20px; }
 </style>
 </head>
@@ -87,9 +99,23 @@ footer { margin-top: 20px; }
   <div class="filters" id="filters"></div>
   <div class="tiles" id="tiles"></div>
   <div class="card section">
+    <h2>Monetisation progress</h2>
+    <div class="muted small">Against YouTube Partner Programme thresholds for Shorts channels: 500 subscribers, 3 public uploads and 3 million Shorts views in 90 days unlock fan funding; 1,000 subscribers and 10 million Shorts views in 90 days unlock ad revenue.</div>
+    <div class="money" id="money"></div>
+  </div>
+  <div class="card section">
     <h2>Views gained</h2>
     <div class="muted small" id="chart-sub"></div>
     <div class="chart-wrap" id="chart"></div>
+  </div>
+  <div class="card section">
+    <h2>Views per video</h2>
+    <div class="muted small" id="vchart-sub"></div>
+    <div class="chart-wrap" id="vchart"></div>
+  </div>
+  <div class="card section">
+    <h2>Channel analysis</h2>
+    <div class="scroll" id="analysis"></div>
   </div>
   <div class="card section">
     <h2>Recent videos</h2>
@@ -297,6 +323,157 @@ function renderChart(chans, pts) {
   });
 }
 
+const YPP = { subsFan: 500, subsAds: 1000, shortsFan: 3e6, shortsAds: 1e7, uploads: 3 };
+const ts = v => Date.parse(v.published) / 1000;
+const pct = (a, b) => b ? (a / b * 100).toFixed(a / b < 0.1 ? 2 : 1) + "%" : "–";
+
+function shorts90(c) {
+  const cut = latest.updated - 90 * 86400;
+  const allKnown = c.videos != null && c.recent.length >= c.videos;
+  if (allKnown && c.recent.every(v => ts(v) >= cut))
+    return { v: c.views ?? 0, note: c.recent.length ? "Every upload is under 90 days old, so this is the channel's total views." : "" };
+  const own = points.filter(p => p.t >= cut && p.c[c.handle] && p.c[c.handle][1] != null);
+  if (own.length < 2) return { v: null, note: "Needs more tracking history." };
+  const covered = own[0].t - cut < 86400;
+  return { v: c.views - own[0].c[c.handle][1], note: covered ? "" :
+    `Counted only since tracking began on ${when(new Date(own[0].t * 1000).toISOString())}; the real 90-day figure is higher.` };
+}
+
+function meter(label, value, goal, mid, midLabel, goalLabel, note) {
+  const frac = value == null ? 0 : Math.min(1, value / goal);
+  const track = el("div", { class: "track" });
+  if (frac > 0) track.append(el("div", { class: "fill", style: `width:max(3px, ${(frac * 100).toFixed(2)}%)` }));
+  if (mid) track.append(el("div", { class: "tick", style: `left:${mid / goal * 100}%` }, el("span", null, midLabel)));
+  track.append(el("span", { class: "goal" }, goalLabel));
+  const state = value == null ? "–" : value >= goal ? "✓ reached" : `${fmt(value)} of ${fmt(goal)}` + (value > 0 ? ` (${pct(value, goal)})` : "");
+  return el("div", { class: "meter" },
+    el("div", { class: "meter-top" }, el("span", null, label), el("b", null, state)),
+    track, note ? el("div", { class: "note muted small" }, note) : null);
+}
+
+function renderMoney(chans) {
+  const box = document.getElementById("money");
+  box.replaceChildren();
+  const cut = latest.updated - 90 * 86400;
+  for (const c of chans) {
+    const s90 = shorts90(c);
+    const ups = c.recent.filter(v => ts(v) >= cut).length;
+    const own = points.filter(p => p.c[c.handle] && p.c[c.handle][0] != null);
+    let pace = "";
+    if (own.length > 1) {
+      const days = (own[own.length - 1].t - own[0].t) / 86400, gain = own[own.length - 1].c[c.handle][0] - own[0].c[c.handle][0];
+      if (days >= 1 && gain > 0 && c.subs < YPP.subsAds) {
+        const per = gain / days, eta = n => Math.ceil((n - c.subs) / per);
+        pace = `At ${per.toFixed(1)} subscribers a day: ` + (c.subs < YPP.subsFan ? `500 in about ${fmt(eta(500))} days, ` : "") + `1,000 in about ${fmt(eta(1000))} days.`;
+      }
+    }
+    box.append(el("div", null,
+      el("div", { class: "chan" }, key(c.i), el("b", null, c.title)),
+      meter("Subscribers", c.subs, YPP.subsAds, YPP.subsFan, "500 fan funding", "1,000 ads", pace),
+      meter("Shorts views, last 90 days", s90.v, YPP.shortsAds, YPP.shortsFan, "3M fan funding", "10M ads", s90.note),
+      meter("Public uploads, last 90 days", ups, YPP.uploads, 0, "", "3 needed", "")));
+  }
+  if (!chans.length) box.append(el("div", { class: "empty" }, "No channels selected."));
+  else box.append(el("div", { class: "muted small", style: "grid-column:1/-1" },
+    "All views are treated as Shorts views. Watch hours (the alternative route: 3,000 or 4,000 in 12 months) are not public and Shorts-feed views do not count towards them; check Earn in YouTube Studio for the official figures."));
+}
+
+function renderVideoChart(chans) {
+  const wrap = document.getElementById("vchart");
+  wrap.replaceChildren();
+  const vids = chans.flatMap(c => c.recent.map(v => ({ ...v, c, t: ts(v) }))).filter(v => v.views != null).sort((a, b) => a.t - b.t);
+  document.getElementById("vchart-sub").textContent =
+    "Each video placed at its upload date, at the height of its lifetime views. Labels show views and likes. All uploads, regardless of the time range above.";
+  if (!vids.length) return wrap.append(el("div", { class: "empty" }, "No videos uploaded yet."));
+
+  const W = wrap.clientWidth, H = 300, m = { t: 34, r: 24, b: 26, l: 52 };
+  let t0 = vids[0].t, t1 = vids[vids.length - 1].t;
+  const pad = Math.max(86400, (t1 - t0) * 0.06); t0 -= pad; t1 += pad;
+  const yMax = niceMax(Math.max(...vids.map(v => v.views)));
+  const x = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r);
+  const y = v => m.t + (yMax - v) / yMax * (H - m.t - m.b);
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Lifetime views of each video by upload date" });
+  for (let k = 0; k <= 4; k++) {
+    const v = yMax * k / 4;
+    root.append(svg("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: k ? "var(--grid)" : "var(--axis)", "stroke-width": 1 }));
+    root.append(svg("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, nf.format(Math.round(v))));
+  }
+  const ticks = W < 560 ? 3 : 5;
+  for (let k = 0; k <= ticks; k++) {
+    const t = t0 + (t1 - t0) * k / ticks;
+    root.append(svg("text", { x: x(t), y: H - 6, "text-anchor": k === 0 ? "start" : k === ticks ? "end" : "middle" },
+      new Date(t * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric", year: t1 - t0 > 300 * 86400 ? "2-digit" : undefined })));
+  }
+  const tip = el("div", { class: "tip" });
+  const labelled = new Set(vids.length <= 14 ? vids : [...vids].sort((a, b) => b.views - a.views).slice(0, 5));
+  const boxes = [];
+  for (const v of vids) {
+    const cx = x(v.t), cy = y(v.views);
+    root.append(svg("line", { x1: cx, x2: cx, y1: y(0), y2: cy, stroke: color(v.c.i), "stroke-width": 2 }));
+    root.append(svg("circle", { cx, cy, r: 5, fill: color(v.c.i), stroke: "var(--surface)", "stroke-width": 2 }));
+    if (labelled.has(v)) {
+      const text = `${fmt(v.views)} · ${fmt(v.likes)} likes`, w = text.length * 6.4;
+      const lx = Math.min(Math.max(cx - w / 2, m.l), W - m.r - w);
+      let ly = cy - 12;
+      while (boxes.some(b => lx < b.x + b.w + 6 && b.x < lx + w + 6 && Math.abs(b.y - ly) < 14)) ly -= 14;
+      boxes.push({ x: lx, y: ly, w });
+      root.append(svg("text", { x: lx, y: Math.max(11, ly), class: "lbl" }, text));
+    }
+  }
+  for (const v of vids) {  // hit targets on top, larger than the marks
+    const cx = x(v.t), cy = y(v.views);
+    const hit = svg("circle", { cx, cy, r: 14, fill: "transparent", class: "dotmark", tabindex: 0 });
+    const show = () => {
+      const row = (k, val) => el("div", { class: "row" }, el("span", { class: "muted" }, k), el("b", null, val));
+      tip.replaceChildren(el("div", { class: "chan muted small" }, key(v.c.i), v.c.title + " · " + when(v.published)),
+        el("div", { style: "max-width:260px;margin:2px 0 4px" }, v.title),
+        row("Views", fmt(v.views)), row("Likes", fmt(v.likes)), row("Comments", fmt(v.comments)));
+      tip.style.display = "block";
+      tip.style.left = Math.max(0, cx + 16 + tip.offsetWidth > W ? cx - 16 - tip.offsetWidth : cx + 16) + "px";
+      tip.style.top = Math.max(0, Math.min(cy - 20, H - tip.offsetHeight)) + "px";
+    };
+    const hide = () => { tip.style.display = "none"; };
+    hit.addEventListener("pointerenter", show); hit.addEventListener("pointerleave", hide);
+    hit.addEventListener("focus", show); hit.addEventListener("blur", hide);
+    root.append(hit);
+  }
+  wrap.append(root, tip);
+}
+
+function renderAnalysis(chans, pts) {
+  const box = document.getElementById("analysis");
+  box.replaceChildren();
+  if (!chans.length) return box.append(el("div", { class: "empty" }, "No channels selected."));
+  const th = (t, n) => el("th", n ? { class: "n" } : null, t);
+  const body = el("tbody");
+  const label = RANGES.find(r => r[1] === store.range)[0];
+  for (const c of chans) {
+    const vids = c.recent.filter(v => v.views != null);
+    const sum = k => vids.reduce((a, v) => a + (v[k] || 0), 0);
+    const sorted = vids.map(v => v.views).sort((a, b) => a - b);
+    const median = sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : null;
+    const top = vids.reduce((a, v) => (!a || v.views > a.views ? v : a), null);
+    const last = vids.reduce((a, v) => Math.max(a, ts(v)), 0);
+    const own = pts.filter(p => p.c[c.handle] && p.c[c.handle][1] != null);
+    const span = own.length > 1 ? (own[own.length - 1].t - own[0].t) / 86400 : 0;
+    const perDay = span >= 1 / 24 ? (own[own.length - 1].c[c.handle][1] - own[0].c[c.handle][1]) / span : null;
+    const n = v => el("td", { class: "n" }, v);
+    body.append(el("tr", null,
+      el("td", null, el("span", { class: "chan" }, key(c.i), c.title)),
+      n(vids.length ? fmt(Math.round(sum("views") / vids.length)) : "–"),
+      n(median == null ? "–" : fmt(Math.round(median))),
+      n(sum("views") ? pct(sum("likes"), sum("views")) : "–"),
+      n(sum("views") ? (sum("comments") / sum("views") * 1000).toFixed(1) : "–"),
+      n(perDay == null ? "–" : fmt(Math.round(perDay))),
+      n(fmt(vids.filter(v => ts(v) >= latest.updated - 30 * 86400).length)),
+      n(last ? (d => d < 1 ? "today" : d === 1 ? "1 day ago" : `${fmt(d)} days ago`)(Math.floor((latest.updated - last) / 86400)) : "–"),
+      el("td", null, top ? `${top.title} (${fmt(top.views)})` : "–")));
+  }
+  box.append(el("table", null, el("thead", null, el("tr", null, th("Channel"), th("Avg views per video", 1), th("Median views", 1),
+    th("Like rate", 1), th("Comments per 1,000 views", 1), th(`Views per day (${label})`, 1), th("Uploads, 30 days", 1),
+    th("Last upload", 1), th("Top video"))), body));
+}
+
 function renderVideos(chans) {
   const box = document.getElementById("videos");
   box.replaceChildren();
@@ -310,10 +487,12 @@ function renderVideos(chans) {
     body.append(el("tr", null, el("td", null, title),
       el("td", null, el("span", { class: "chan" }, key(v.c.i), v.c.title)),
       el("td", { class: "n" }, when(v.published)), el("td", { class: "n" }, fmt(v.views)),
-      el("td", { class: "n" }, fmt(v.likes)), el("td", { class: "n" }, fmt(v.comments))));
+      el("td", { class: "n" }, fmt(v.likes)), el("td", { class: "n" }, fmt(v.comments)),
+      el("td", { class: "n" }, v.views == null ? "–" : fmt(Math.round(v.views / Math.max(1, (latest.updated - ts(v)) / 86400)))),
+      el("td", { class: "n" }, v.views ? pct(v.likes || 0, v.views) : "–")));
   }
   box.append(el("table", null, el("thead", null, el("tr", null, th("Video"), th("Channel"), th("Published", 1),
-    th("Views", 1), th("Likes", 1), th("Comments", 1))), body));
+    th("Views", 1), th("Likes", 1), th("Comments", 1), th("Views per day", 1), th("Like rate", 1))), body));
 }
 
 function renderComments(chans) {
@@ -341,7 +520,10 @@ function render() {
   const chans = visible(), pts = inRange();
   renderFilters();
   renderTiles(chans, pts);
+  renderMoney(chans);
   renderChart(chans, pts);
+  renderVideoChart(chans);
+  renderAnalysis(chans, pts);
   renderVideos(chans);
   renderComments(chans);
 }
