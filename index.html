@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Channel dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647; --s0: #999999;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+    --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263; --s0: #777777;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 2px; }
+.muted { color: var(--ink2); }
+.small { font-size: 12px; }
+.banner { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; margin-bottom: 12px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); cursor: pointer; user-select: none; }
+.chip input { margin: 0; }
+.chip.off { opacity: 0.55; }
+.key { width: 14px; height: 3px; border-radius: 2px; flex: none; }
+.sep { width: 1px; height: 22px; background: var(--axis); margin: 0 4px; }
+.range { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.range button { font: inherit; color: var(--ink2); background: var(--surface); border: 0; padding: 5px 12px; cursor: pointer; }
+.range button + button { border-left: 1px solid var(--border); }
+.range button[aria-pressed="true"] { color: var(--ink); font-weight: 600; background: var(--grid); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; min-width: 0; }
+.tile-head img, .tile-head .ph { width: 36px; height: 36px; border-radius: 50%; flex: none; background: var(--grid); }
+.tile-head a { color: inherit; text-decoration: none; }
+.tile-head a:hover { text-decoration: underline; }
+.tile-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile-id { min-width: 0; }
+.figs { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.fig b { display: block; font-size: 22px; font-weight: 600; line-height: 1.15; }
+.delta { margin-top: 10px; }
+.section { margin-bottom: 12px; }
+.chart-wrap { position: relative; margin-top: 10px; }
+svg { display: block; width: 100%; overflow: visible; }
+svg text { fill: var(--ink2); font-size: 11px; }
+svg .lbl { fill: var(--ink); font-size: 12px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); min-width: 150px; display: none; z-index: 2; }
+.tip .row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tip .row b { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink2); font-weight: 500; font-size: 12px; white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td a { color: inherit; }
+.chan { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.comment { padding: 9px 0; border-bottom: 1px solid var(--grid); }
+.comment p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty { padding: 28px 0; text-align: center; color: var(--ink2); }
+footer { margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Channel dashboard</h1>
+    <span class="muted" id="updated">Loading…</span>
+  </header>
+  <div id="banner"></div>
+  <div class="filters" id="filters"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card section">
+    <h2>Views gained</h2>
+    <div class="muted small" id="chart-sub"></div>
+    <div class="chart-wrap" id="chart"></div>
+  </div>
+  <div class="card section">
+    <h2>Recent videos</h2>
+    <div class="scroll" id="videos"></div>
+  </div>
+  <div class="card section">
+    <h2>Latest comments</h2>
+    <div id="comments"></div>
+  </div>
+  <footer class="muted small">
+    Public YouTube numbers, refreshed about every 15 minutes. YouTube rounds public subscriber counts.
+    Channels are listed in channels.json.
+  </footer>
+</main>
+<script>
+"use strict";
+const RANGES = [["24h", 1], ["7 days", 7], ["30 days", 30], ["All", 0]];
+const store = {
+  get hidden() { try { return new Set(JSON.parse(localStorage.getItem("hidden") || "[]")); } catch { return new Set(); } },
+  set hidden(s) { localStorage.setItem("hidden", JSON.stringify([...s])); },
+  get range() { return Number(localStorage.getItem("range") ?? 7); },
+  set range(v) { localStorage.setItem("range", String(v)); },
+};
+let latest = null, points = [];
+
+const nf = new Intl.NumberFormat();
+const fmt = v => v == null ? "–" : nf.format(v);
+const signed = v => (v > 0 ? "+" : "") + nf.format(v);
+const color = i => `var(--s${i < 8 ? i + 1 : 0})`;
+const when = iso => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const kid of kids) if (kid != null) e.append(kid);
+  return e;
+}
+function svg(tag, attrs, text) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+const key = i => el("span", { class: "key", style: `background:${color(i)}` });
+
+function inRange() {
+  const days = store.range;
+  if (!days || !points.length) return points;
+  const from = points[points.length - 1].t - days * 86400;
+  return points.filter(p => p.t >= from);
+}
+function visible() {
+  const hidden = store.hidden;
+  return latest.channels.map((c, i) => ({ ...c, i })).filter(c => !hidden.has(c.handle));
+}
+
+function renderFilters() {
+  const box = document.getElementById("filters");
+  box.replaceChildren();
+  const hidden = store.hidden;
+  latest.channels.forEach((c, i) => {
+    const on = !hidden.has(c.handle);
+    const cb = el("input", { type: "checkbox" });
+    cb.checked = on;
+    cb.addEventListener("change", () => {
+      const h = store.hidden;
+      cb.checked ? h.delete(c.handle) : h.add(c.handle);
+      store.hidden = h;
+      render();
+    });
+    box.append(el("label", { class: "chip" + (on ? "" : " off") }, cb, key(i), c.title));
+  });
+  box.append(el("span", { class: "sep" }));
+  const range = el("div", { class: "range", role: "group", "aria-label": "Time range" });
+  for (const [label, days] of RANGES) {
+    range.append(el("button", { "aria-pressed": String(store.range === days),
+      onclick: () => { store.range = days; render(); } }, label));
+  }
+  box.append(range);
+}
+
+function renderTiles(chans, pts) {
+  const box = document.getElementById("tiles");
+  box.replaceChildren();
+  const first = pts[0], last = pts[pts.length - 1];
+  for (const c of chans) {
+    const a = first && first.c[c.handle], b = last && last.c[c.handle];
+    let delta = "No earlier snapshot to compare yet";
+    if (a && b && first !== last) {
+      const parts = [`${signed(b[1] - a[1])} views`];
+      if (a[0] != null && b[0] != null) parts.push(`${signed(b[0] - a[0])} subscribers`);
+      delta = parts.join(" · ") + " in this range";
+    }
+    const img = c.thumb ? el("img", { src: c.thumb, alt: "", referrerpolicy: "no-referrer" }) : el("span", { class: "ph" });
+    const fig = (v, label) => el("div", { class: "fig" }, el("b", null, fmt(v)), el("span", { class: "muted small" }, label));
+    box.append(el("div", { class: "card" },
+      el("div", { class: "tile-head" }, img,
+        el("div", { class: "tile-id" },
+          el("div", { class: "tile-name" }, el("a", { href: `https://www.youtube.com/${c.handle}`, target: "_blank", rel: "noopener" }, c.title)),
+          el("div", { class: "chan muted small" }, key(c.i), c.handle))),
+      el("div", { class: "figs" }, fig(c.subs, "Subscribers"), fig(c.views, "Views"), fig(c.videos, "Videos")),
+      el("div", { class: "delta muted small" }, delta)));
+  }
+  if (!chans.length) box.append(el("div", { class: "empty" }, "No channels selected."));
+}
+
+function niceMax(v) {
+  if (v <= 4) return 4;
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const m of [1, 2, 3, 4, 5, 6, 8, 10]) if (v <= m * p) return m * p;
+  return 10 * p;
+}
+
+function renderChart(chans, pts) {
+  const wrap = document.getElementById("chart");
+  wrap.replaceChildren();
+  const label = RANGES.find(r => r[1] === store.range)[0];
+  document.getElementById("chart-sub").textContent =
+    `Views added per channel since the start of the range (${label}); every line starts at zero.`;
+
+  const series = chans.map(c => {
+    const own = pts.filter(p => p.c[c.handle] && p.c[c.handle][1] != null);
+    const base = own.length ? own[0].c[c.handle][1] : 0;
+    return { c, pts: own.map(p => [p.t, p.c[c.handle][1] - base]) };
+  }).filter(s => s.pts.length > 1);
+
+  if (!series.length) {
+    wrap.append(el("div", { class: "empty" }, "Not enough snapshots yet. The chart fills in as data is collected."));
+    return;
+  }
+
+  const W = wrap.clientWidth, H = 280, m = { t: 12, r: 150, b: 26, l: 52 };
+  if (W < 560) m.r = 16;
+  const t0 = Math.min(...series.map(s => s.pts[0][0])), t1 = Math.max(...series.map(s => s.pts[s.pts.length - 1][0]));
+  const all = series.flatMap(s => s.pts.map(p => p[1]));
+  const yMax = niceMax(Math.max(...all)), yMin = Math.min(0, ...all);
+  const x = t => m.l + (t - t0) / Math.max(1, t1 - t0) * (W - m.l - m.r);
+  const y = v => m.t + (yMax - v) / (yMax - yMin) * (H - m.t - m.b);
+
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Views gained per channel over time" });
+  for (let k = 0; k <= 4; k++) {
+    const v = yMax * k / 4;
+    root.append(svg("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: k ? "var(--grid)" : "var(--axis)", "stroke-width": 1 }));
+    root.append(svg("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, nf.format(Math.round(v))));
+  }
+  const span = t1 - t0, ticks = W < 560 ? 3 : 5;
+  for (let k = 0; k <= ticks; k++) {
+    const t = t0 + span * k / ticks, d = new Date(t * 1000);
+    const txt = span <= 2 * 86400 ? d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
+                                  : d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    root.append(svg("text", { x: x(t), y: H - 6, "text-anchor": k === 0 ? "start" : k === ticks ? "end" : "middle" }, txt));
+  }
+  for (const s of series) {
+    root.append(svg("path", { d: s.pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(""),
+      fill: "none", stroke: color(s.c.i), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  }
+  if (m.r > 100) {  // direct labels at the line ends, nudged apart
+    const ends = series.map(s => ({ s, y: y(s.pts[s.pts.length - 1][1]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 15);
+    for (let i = ends.length - 2, over = ends[ends.length - 1].y - (H - m.b); over > 0 && i >= -1; i--) {
+      ends[i + 1].y -= over;
+      if (i >= 0) over = ends[i].y + 15 - ends[i + 1].y;
+    }
+    for (const e of ends) {
+      const name = e.s.c.title.length > 18 ? e.s.c.title.slice(0, 17) + "…" : e.s.c.title;
+      root.append(svg("line", { x1: W - m.r + 6, x2: W - m.r + 18, y1: e.y, y2: e.y, stroke: color(e.s.c.i), "stroke-width": 2 }));
+      root.append(svg("text", { x: W - m.r + 23, y: e.y + 4, class: "lbl" }, name));
+    }
+  }
+
+  const hair = svg("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+  const dots = series.map(s => svg("circle", { r: 4, fill: color(s.c.i), stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" }));
+  root.append(hair, ...dots);
+  const tip = el("div", { class: "tip" });
+  wrap.append(root, tip);
+
+  const times = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort((a, b) => a - b);
+  const at = (s, t) => { let best = s.pts[0]; for (const p of s.pts) { if (p[0] <= t) best = p; else break; } return best; };
+  root.addEventListener("pointermove", ev => {
+    const r = root.getBoundingClientRect(), px = ev.clientX - r.left;
+    const t = t0 + (px - m.l) / Math.max(1, W - m.l - m.r) * (t1 - t0);
+    let near = times[0];
+    for (const c of times) if (Math.abs(c - t) < Math.abs(near - t)) near = c;
+    hair.setAttribute("x1", x(near)); hair.setAttribute("x2", x(near)); hair.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("div", { class: "muted small" }, new Date(near * 1000).toLocaleString(undefined,
+      { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })));
+    series.forEach((s, i) => {
+      const p = at(s, near);
+      dots[i].setAttribute("cx", x(p[0])); dots[i].setAttribute("cy", y(p[1])); dots[i].setAttribute("visibility", "visible");
+      tip.append(el("div", { class: "row" }, key(s.c.i), el("span", { class: "muted" }, s.c.title), el("b", null, signed(p[1]))));
+    });
+    tip.style.display = "block";
+    const left = x(near) + 14 + tip.offsetWidth > W ? x(near) - 14 - tip.offsetWidth : x(near) + 14;
+    tip.style.left = Math.max(0, left) + "px";
+    tip.style.top = m.t + "px";
+  });
+  root.addEventListener("pointerleave", () => {
+    tip.style.display = "none"; hair.setAttribute("visibility", "hidden");
+    dots.forEach(d => d.setAttribute("visibility", "hidden"));
+  });
+}
+
+function renderVideos(chans) {
+  const box = document.getElementById("videos");
+  box.replaceChildren();
+  const rows = chans.flatMap(c => c.recent.map(v => ({ ...v, c })))
+    .sort((a, b) => b.published.localeCompare(a.published)).slice(0, 15);
+  if (!rows.length) return box.append(el("div", { class: "empty" }, "No videos uploaded yet."));
+  const th = (t, n) => el("th", n ? { class: "n" } : null, t);
+  const body = el("tbody");
+  for (const v of rows) {
+    const title = v.id ? el("a", { href: `https://www.youtube.com/watch?v=${v.id}`, target: "_blank", rel: "noopener" }, v.title) : v.title;
+    body.append(el("tr", null, el("td", null, title),
+      el("td", null, el("span", { class: "chan" }, key(v.c.i), v.c.title)),
+      el("td", { class: "n" }, when(v.published)), el("td", { class: "n" }, fmt(v.views)),
+      el("td", { class: "n" }, fmt(v.likes)), el("td", { class: "n" }, fmt(v.comments))));
+  }
+  box.append(el("table", null, el("thead", null, el("tr", null, th("Video"), th("Channel"), th("Published", 1),
+    th("Views", 1), th("Likes", 1), th("Comments", 1))), body));
+}
+
+function renderComments(chans) {
+  const box = document.getElementById("comments");
+  box.replaceChildren();
+  const rows = chans.flatMap(c => c.comments.map(m => ({ ...m, c })))
+    .sort((a, b) => (b.published || "").localeCompare(a.published || "")).slice(0, 10);
+  if (!rows.length) return box.append(el("div", { class: "empty" }, "No comments yet."));
+  for (const m of rows) {
+    box.append(el("div", { class: "comment" },
+      el("div", { class: "chan muted small" }, key(m.c.i), `${m.author} on ${m.c.title} · ${m.published ? when(m.published) : ""}`),
+      el("p", null, m.text)));
+  }
+}
+
+function render() {
+  if (!latest) return;
+  const ago = Math.round((Date.now() / 1000 - latest.updated) / 60);
+  document.getElementById("updated").textContent =
+    `Updated ${new Date(latest.updated * 1000).toLocaleString()} (${ago < 1 ? "just now" : ago + " min ago"})`;
+  const banner = document.getElementById("banner");
+  banner.replaceChildren();
+  if (latest.demo) banner.append(el("div", { class: "banner" }, "Demo data: every number on this page is made up for preview."));
+  for (const e of latest.errors || []) banner.append(el("div", { class: "banner" }, "Could not fetch " + e));
+  const chans = visible(), pts = inRange();
+  renderFilters();
+  renderTiles(chans, pts);
+  renderChart(chans, pts);
+  renderVideos(chans);
+  renderComments(chans);
+}
+
+async function load() {
+  try {
+    const bust = "?t=" + Date.now();
+    const [a, b] = await Promise.all([fetch("data/latest.json" + bust), fetch("data/history.json" + bust)]);
+    if (!a.ok) throw new Error("no data yet");
+    latest = await a.json();
+    points = b.ok ? (await b.json()).points : [];
+    render();
+  } catch (e) {
+    if (!latest) document.getElementById("updated").textContent = "No data yet. It appears after the first fetch runs.";
+  }
+}
+load();
+setInterval(load, 5 * 60 * 1000);
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+</script>
+</body>
+</html>
