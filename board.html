@@ -92,6 +92,7 @@ dialog::backdrop { background: rgba(0,0,0,0.5); }
 .msg.claude { border-radius: 14px 4px 14px 14px; margin: 0 0 0 28px; }
 .msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .msg .del { min-height: 28px; padding: 0 8px; font-size: 12.5px; color: var(--ink2); }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .msg.done { opacity: 0.6; }
 details summary { cursor: pointer; padding: 6px 0; }
 .msg p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -260,7 +261,9 @@ function videoBlock(c) {
       btn.replaceWith(el("video", { src: url, controls: "", playsinline: "", preload: "metadata" }));
     } catch (e) { btn.disabled = false; btn.textContent = `Could not load: ${e.message}. Tap to retry`; }
   } }, "▶ Play video" + (c.videoMb ? ` (${c.videoMb} MB)` : ""));
-  return el("div", { class: "block" }, el("h3", null, `Video · v${c.version || 1}` + (c.videoNote ? " · " + c.videoNote : "")), btn);
+  return el("div", { class: "block" },
+    el("div", { class: "tags" }, el("h3", null, "Video"), el("span", { class: "pill" }, `v${c.version || 1}`),
+      ...(c.videoTags || []).map(t => el("span", { class: "pill" }, t))), btn);
 }
 
 function versionBlock(c) {
@@ -268,8 +271,7 @@ function versionBlock(c) {
   if (!vs.length) return null;
   const day = at => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const cur = vs[vs.length - 1];
-  if (vs.length === 1)                                  // nothing to compare against yet
-    return el("div", { class: "muted small" }, `Version ${cur.v}, made ${day(cur.at)}. This is the first version, so there are no changes to list.`);
+  if (vs.length === 1) return null;                     // first version: the v1 tag says it all
   const older = vs.slice(0, -1).reverse();
   return el("div", { class: "block" },
     el("h3", null, `What changed in version ${cur.v} · ${day(cur.at)}`),
