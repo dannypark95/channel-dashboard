@@ -92,6 +92,8 @@ dialog::backdrop { background: rgba(0,0,0,0.5); }
 .msg.claude { background: var(--grid); margin: 0 0 0 28px; }
 .msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .msg .del { min-height: 28px; padding: 0 8px; font-size: 12.5px; color: var(--ink2); }
+.msg.done { opacity: 0.6; }
+details summary { cursor: pointer; padding: 6px 0; }
 .msg p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 video { width: 100%; max-height: 72vh; border-radius: 10px; background: #000; display: block; }
 .checks { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -258,29 +260,49 @@ function videoBlock(c) {
       btn.replaceWith(el("video", { src: url, controls: "", playsinline: "", preload: "metadata" }));
     } catch (e) { btn.disabled = false; btn.textContent = `Could not load: ${e.message}. Tap to retry`; }
   } }, "▶ Play video" + (c.videoMb ? ` (${c.videoMb} MB)` : ""));
-  return el("div", { class: "block" }, el("h3", null, "Video" + (c.videoNote ? " · " + c.videoNote : "")), btn);
+  return el("div", { class: "block" }, el("h3", null, `Video · v${c.version || 1}` + (c.videoNote ? " · " + c.videoNote : "")), btn);
+}
+
+function versionBlock(c) {
+  const vs = c.versions || [];
+  if (!vs.length) return null;
+  const day = at => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const cur = vs[vs.length - 1];
+  const older = vs.slice(0, -1).reverse();
+  return el("div", { class: "block" },
+    el("h3", null, `Version ${cur.v} · ${day(cur.at)}`),
+    el("p", { class: "text" }, cur.changes || "No change notes."),
+    older.length ? el("details", null, el("summary", { class: "muted small" }, `Earlier versions (${older.length})`),
+      ...older.map(v => el("p", { class: "text small", style: "margin-top:6px" }, `Version ${v.v} · ${day(v.at)}\n${v.changes || ""}`))) : null);
 }
 
 function feedbackBlock(c) {
   const thread = c.thread || [];
+  const curV = c.version || 1;
   const day = at => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const bubble = m => el("div", { class: "msg" + (m.who === "claude" ? " claude" : "") + (m.done ? " done" : "") },
+    el("div", { class: "msg-head muted small" },
+      `${m.who === "claude" ? "Claude" : "You"} · ${day(m.at)} · on v${m.v || 1}` + (m.done ? ` · ✓ handled in v${m.doneIn || curV}` : ""),
+      m.who === "claude" ? null : el("button", { class: "quiet del", onclick: () => {
+        if (!confirm("Delete this note? This cannot be undone.")) return;
+        c.thread = (c.thread || []).filter(x => x !== m);
+        touch(c); save(`Delete feedback: ${c.title}`); viewCard(c);
+      } }, "Delete")),
+    el("p", null, m.text));
+  const open = thread.filter(m => (m.v || 1) >= curV);          // written about the version on screen
+  const past = thread.filter(m => (m.v || 1) < curV);
   const ta = el("textarea", { class: "fb", placeholder: "Write feedback for Claude. Mention the part you mean, for example: script line 4, title, ending." });
   const send = el("button", { class: "primary", onclick: () => {
     const text = ta.value.trim();
     if (!text) return ta.focus();
-    c.thread = [...thread, { who: "you", text, at: new Date().toISOString() }];
+    c.thread = [...thread, { who: "you", text, at: new Date().toISOString(), v: curV }];
     touch(c); save(`Feedback: ${c.title}`); viewCard(c);
   } }, "Send");
   return el("div", { class: "block" },
-    el("h3", null, "Feedback" + (thread.length ? ` (${thread.length})` : "")),
-    ...thread.map(m => el("div", { class: "msg" + (m.who === "claude" ? " claude" : "") },
-      el("div", { class: "msg-head muted small" }, `${m.who === "claude" ? "Claude" : "You"} · ${day(m.at)}`,
-        m.who === "claude" ? null : el("button", { class: "quiet del", onclick: () => {
-          if (!confirm("Delete this note? This cannot be undone.")) return;
-          c.thread = (c.thread || []).filter(x => x !== m);
-          touch(c); save(`Delete feedback: ${c.title}`); viewCard(c);
-        } }, "Delete")),
-      el("p", null, m.text))),
+    el("h3", null, `Feedback on version ${curV}` + (open.length ? ` (${open.length})` : "")),
+    past.length ? el("details", null, el("summary", { class: "muted small" }, `Feedback on earlier versions (${past.length})`),
+      el("div", { class: "block", style: "margin-top:6px" }, ...past.map(bubble))) : null,
+    ...open.map(bubble),
     ta, el("div", { style: "display:flex;justify-content:flex-end" }, send));
 }
 
@@ -308,6 +330,7 @@ function viewCard(c) {
       planned ? el("div", { class: "muted small" }, planned) : null,
       c.url ? el("div", null, el("a", { href: c.url, target: "_blank", rel: "noopener" }, "Open video")) : null),
     videoBlock(c),
+    versionBlock(c),
     c.video ? feedbackBlock(c) : null,
     el("div", { class: "block" }, el("h3", null, "Stage"), seg),
     el("div", { class: "block" }, el("h3", null, `Checklist ${doneCount(c)}/${STEPS.length}`), checks),
@@ -446,7 +469,7 @@ function renderBody() {
         el("div", { class: "card-top muted small" },
           el("span", { class: "chan" }, key(c.channel), chanTitle(c.channel)), el("span", { class: "spacer" }),
           c.star ? el("span", { class: "star", "aria-label": "Priority" }, "★") : null,
-          c.video ? el("span", { class: "pill" }, "▶ video") : null,
+          c.video ? el("span", { class: "pill" }, `▶ v${c.version || 1}`) : null,
           id === "idea" ? (c.effort ? el("span", { class: "pill" }, EFFORT[c.effort] || c.effort) : null)
                         : el("span", { class: "pill" }, id === "uploaded" ? "Done" : `${n}/${STEPS.length}`)),
         el("div", { class: "title" }, c.title),
