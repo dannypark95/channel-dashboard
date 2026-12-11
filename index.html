@@ -29,6 +29,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 16px; }
 h1 { font-size: 20px; margin: 0; }
 h2 { font-size: 15px; margin: 0 0 2px; }
+header a { color: var(--ink2); }
 .muted { color: var(--ink2); }
 .small { font-size: 12px; }
 .banner { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
@@ -94,6 +95,7 @@ footer { margin-top: 20px; }
 <main>
   <header>
     <h1>Channel dashboard</h1>
+    <a class="muted" href="board.html">Content board</a>
     <span class="muted" id="updated">Loading…</span>
   </header>
   <div id="banner"></div>
