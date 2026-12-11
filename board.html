@@ -87,9 +87,9 @@ dialog::backdrop { background: rgba(0,0,0,0.5); }
 .sheet h2 { font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
 .seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
 .seg button { padding: 6px 1px; font-size: 11.5px; line-height: 1.2; }
-.fb { width: 100%; min-height: 96px; padding: 10px 12px; font-size: 16px; line-height: 1.5; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); resize: vertical; }
-.msg { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; margin-right: 28px; }
-.msg.claude { background: var(--grid); margin: 0 0 0 28px; }
+.fb { width: 100%; min-height: 96px; padding: 10px 12px; font-size: 16px; line-height: 1.5; border: 1.5px solid var(--ink2); border-radius: 10px; background: var(--surface); resize: vertical; }
+.msg { background: var(--grid); border-radius: 4px 14px 14px 14px; padding: 8px 12px; margin-right: 28px; }
+.msg.claude { border-radius: 14px 4px 14px 14px; margin: 0 0 0 28px; }
 .msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .msg .del { min-height: 28px; padding: 0 8px; font-size: 12.5px; color: var(--ink2); }
 .msg.done { opacity: 0.6; }
@@ -101,7 +101,7 @@ video { width: 100%; max-height: 72vh; border-radius: 10px; background: #000; di
 .block { display: grid; gap: 6px; }
 .block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
 .block-head button { min-height: 30px; padding: 2px 10px; font-size: 12.5px; }
-.text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 3px solid var(--axis); padding: 2px 0 2px 12px; }
 .text.big { font-size: 16px; line-height: 1.65; }
 form.edit { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 form.edit label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ink2); min-width: 0; }
@@ -268,12 +268,15 @@ function versionBlock(c) {
   if (!vs.length) return null;
   const day = at => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const cur = vs[vs.length - 1];
+  if (vs.length === 1)                                  // nothing to compare against yet
+    return el("div", { class: "muted small" }, `Version ${cur.v}, made ${day(cur.at)}. This is the first version, so there are no changes to list.`);
   const older = vs.slice(0, -1).reverse();
   return el("div", { class: "block" },
-    el("h3", null, `Version ${cur.v} · ${day(cur.at)}`),
+    el("h3", null, `What changed in version ${cur.v} · ${day(cur.at)}`),
     el("p", { class: "text" }, cur.changes || "No change notes."),
-    older.length ? el("details", null, el("summary", { class: "muted small" }, `Earlier versions (${older.length})`),
-      ...older.map(v => el("p", { class: "text small", style: "margin-top:6px" }, `Version ${v.v} · ${day(v.at)}\n${v.changes || ""}`))) : null);
+    el("details", null, el("summary", { class: "muted small" }, `Earlier versions (${older.length})`),
+      ...older.filter(v => v.v > 1).map(v => el("p", { class: "text small", style: "margin-top:6px" }, `Version ${v.v} · ${day(v.at)}\n${v.changes || ""}`)),
+      el("p", { class: "muted small", style: "margin:6px 0 0" }, `Version 1 · ${day(vs[0].at)} · first version`)));
 }
 
 function feedbackBlock(c) {
