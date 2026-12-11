@@ -287,7 +287,7 @@ function feedbackBlock(c) {
   const day = at => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const bubble = m => el("div", { class: "msg" + (m.who === "claude" ? " claude" : "") + (m.done ? " done" : "") },
     el("div", { class: "msg-head muted small" },
-      `${m.who === "claude" ? "Claude" : "You"} · ${day(m.at)} · on v${m.v || 1}` + (m.done ? ` · ✓ handled in v${m.doneIn || curV}` : ""),
+      `${m.who === "claude" ? "Claude" : "You"} · ${day(m.at)}` + (c.video ? ` · on v${m.v || 1}` : "") + (m.done ? (m.doneIn ? ` · ✓ handled in v${m.doneIn}` : " · ✓ answered") : ""),
       m.who === "claude" ? null : el("button", { class: "quiet del", onclick: () => {
         if (!confirm("Delete this note? This cannot be undone.")) return;
         c.thread = (c.thread || []).filter(x => x !== m);
@@ -304,7 +304,7 @@ function feedbackBlock(c) {
     touch(c); save(`Feedback: ${c.title}`); viewCard(c);
   } }, "Send");
   return el("div", { class: "block" },
-    el("h3", null, `Feedback on version ${curV}` + (open.length ? ` (${open.length})` : "")),
+    el("h3", null, (c.video ? `Feedback on version ${curV}` : "Feedback") + (open.length ? ` (${open.length})` : "")),
     past.length ? el("details", null, el("summary", { class: "muted small" }, `Feedback on earlier versions (${past.length})`),
       el("div", { class: "block", style: "margin-top:6px" }, ...past.map(bubble))) : null,
     ...open.map(bubble),
