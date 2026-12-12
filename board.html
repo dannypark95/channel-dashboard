@@ -77,6 +77,9 @@ button.quiet { border-color: transparent; background: transparent; }
 .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .pill { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink2); white-space: nowrap; }
 .star { color: var(--ink); }
+.pill.order { background: var(--ink); color: var(--page); border-color: var(--ink); font-weight: 700; }
+.stepper { display: flex; align-items: center; gap: 8px; }
+.stepper button { min-width: 40px; min-height: 36px; padding: 0 10px; }
 .pill.score { color: var(--ink); border-color: var(--ink2); font-weight: 600; }
 .markets { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; margin-bottom: 12px; }
 .markets summary { font-weight: 600; }
@@ -262,6 +265,13 @@ function unlockScreen(msg) {
 }
 
 function touch(c) { c.updated = new Date().toISOString(); }
+function setOrder(c, n) {
+  n = Math.max(0, n);
+  const other = n ? board.cards.find(x => x !== c && x.channel === c.channel && x.status !== "uploaded" && Number(x.order) === n) : null;
+  if (other) { if (Number(c.order)) other.order = Number(c.order); else delete other.order; touch(other); }
+  if (n) c.order = n; else delete c.order;
+  touch(c); save(`Upload order: ${c.title}`); viewCard(c);
+}
 function move(card, to) {
   if (card.status === to) return;
   card.status = to; touch(card);
@@ -370,6 +380,13 @@ function viewCard(c) {
     versionBlock(c),
     c.video ? feedbackBlock(c) : null,
     el("div", { class: "block" }, el("h3", null, "Stage"), seg),
+    c.status === "uploaded" ? null : el("div", { class: "block" }, el("h3", null, "Upload order on this channel"),
+      el("div", { class: "stepper" },
+        el("button", { "aria-label": "Earlier", onclick: () => setOrder(c, (Number(c.order) || 1) - 1) }, "−"),
+        el("b", null, Number(c.order) ? "#" + Number(c.order) : "Not set"),
+        el("button", { "aria-label": "Later", onclick: () => setOrder(c, (Number(c.order) || 0) + 1) }, "+"),
+        Number(c.order) ? el("button", { class: "quiet", onclick: () => setOrder(c, 0) }, "Clear") : null),
+      el("div", { class: "muted small" }, "1 is uploaded first. Cards with a number are listed first, in this order. If another card on this channel has the number, the two swap.")),
     el("div", { class: "block" }, el("h3", null, `Checklist ${doneCount(c)}/${STEPS.length}`), checks,
       el("div", { class: "muted small" }, "Claude ticks these as each step is finished. 업로드 is ticked when you move the card to Uploaded.")),
     c.score ? el("div", { class: "block" }, el("h3", null, `Recommendation ${c.score}/10`),
@@ -507,7 +524,7 @@ function renderBody() {
   const grid = $("board");
   grid.replaceChildren();
   for (const [id, name] of STATUSES) {
-    const cards = shown.filter(c => c.status === id).sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0) || (Number(b.score) || 0) - (Number(a.score) || 0)
+    const cards = shown.filter(c => c.status === id).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || (b.star ? 1 : 0) - (a.star ? 1 : 0) || (Number(b.score) || 0) - (Number(a.score) || 0)
       || (a.planned || "9999").localeCompare(b.planned || "9999") || (a.created || "").localeCompare(b.created || ""));
     const col = el("div", { class: "col" + (stage === id ? " active" : "") },
       el("div", { class: "col-head" }, el("h2", null, name), el("span", { class: "muted small" }, String(cards.length))));
@@ -523,6 +540,7 @@ function renderBody() {
       const node = el("div", { class: "card", draggable: "true", tabindex: "0", role: "button", onclick: () => viewCard(c) },
         el("div", { class: "card-top muted small" },
           el("span", { class: "chan" }, key(c.channel), flagOf(c.channel) ? null : chanTitle(c.channel)), el("span", { class: "spacer" }),
+          Number(c.order) ? el("span", { class: "pill order", title: "Upload order on this channel" }, "#" + Number(c.order)) : null,
           c.star ? el("span", { class: "star", "aria-label": "Priority" }, "★") : null,
           c.video ? el("span", { class: "pill" }, `▶ v${c.version || 1}`) : null,
           c.score ? el("span", { class: "pill score" }, `${c.score}/10`) : null,
