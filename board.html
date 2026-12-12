@@ -69,6 +69,10 @@ button.quiet { border-color: transparent; background: transparent; }
 .card.dragging { opacity: 0.4; }
 .card-top { display: flex; align-items: center; gap: 8px; }
 .chan { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.flag { display: inline-flex; flex: none; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px var(--axis); }
+.flag svg { display: block; }
+.turn { display: inline-block; margin-top: 6px; padding: 1px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; border: 1px solid var(--axis); color: var(--ink2); }
+.turn.you { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .title { font-weight: 600; margin: 4px 0 2px; overflow-wrap: anywhere; }
 .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .pill { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink2); white-space: nowrap; }
@@ -174,7 +178,30 @@ const $ = id => document.getElementById(id);
 const status = t => { $("status").textContent = t; };
 const chanIndex = h => channels.findIndex(c => c.handle === h);
 const chanTitle = h => (channels.find(c => c.handle === h) || {}).title || h || "No channel";
-const key = h => { const i = chanIndex(h); return el("span", { class: "key", style: `background:var(--s${i >= 0 && i < 8 ? i + 1 : 0})` }); };
+// Flags are drawn here because Windows has no flag emoji (it shows the letters "KR" instead).
+const dots = (n, r, fill) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n;
+  return `<circle cx="${(15 + 6 * Math.sin(a)).toFixed(2)}" cy="${(10 - 6 * Math.cos(a)).toFixed(2)}" r="${r}" fill="${fill}"/>`; }).join("");
+const bars = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})" fill="#111"><rect x="-3.2" y="-2.6" width="6.4" height="1.2"/><rect x="-3.2" y="-0.6" width="6.4" height="1.2"/><rect x="-3.2" y="1.4" width="6.4" height="1.2"/></g>`;
+const FLAGS = {
+  korea: `<rect width="30" height="20" fill="#fff"/><g transform="rotate(33.7 15 10)"><path d="M10 10a5 5 0 0 1 10 0z" fill="#cd2e3a"/><path d="M10 10a5 5 0 0 0 10 0z" fill="#0047a0"/><circle cx="12.5" cy="10" r="2.5" fill="#cd2e3a"/><circle cx="17.5" cy="10" r="2.5" fill="#0047a0"/></g>${bars(6, 4, -56.3)}${bars(24, 16, -56.3)}${bars(24, 4, 56.3)}${bars(6, 16, 56.3)}`,
+  japan: `<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>`,
+  europe: `<rect width="30" height="20" fill="#003399"/>${dots(12, 1.1, "#ffcc00")}`,
+};
+const flagOf = h => Object.keys(FLAGS).find(k => (h || "").toLowerCase().includes(k));
+const key = (h, label) => {
+  const i = chanIndex(h), f = flagOf(h);
+  if (!f) return el("span", { class: "key", style: `background:var(--s${i >= 0 && i < 8 ? i + 1 : 0})`, title: label, "aria-label": label });
+  const e = el("span", { class: "flag", role: "img", title: label || chanTitle(h), "aria-label": label || chanTitle(h) });
+  e.innerHTML = `<svg viewBox="0 0 30 20" width="24" height="16">${FLAGS[f]}</svg>`;
+  return e;
+};
+// Whose move is it? An open note of yours waits for Claude; a reply from Claude you have not answered waits for you.
+const turn = c => {
+  const t = c.thread || [], open = t.filter(m => m.who !== "claude" && !m.done).length;
+  if (open) return { who: "claude", text: open > 1 ? `${open} notes sent · waiting for Claude` : "Note sent · waiting for Claude" };
+  if (t.length && t.at(-1).who === "claude" && c.status !== "uploaded" && c.status !== "ready") return { who: "you", text: "Claude replied · your turn" };
+  return null;
+};
 const enc = s => { let b = ""; for (const x of new TextEncoder().encode(s)) b += String.fromCharCode(x); return btoa(b); };
 const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
 const headers = () => ({ Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" });
@@ -238,6 +265,7 @@ function touch(c) { c.updated = new Date().toISOString(); }
 function move(card, to) {
   if (card.status === to) return;
   card.status = to; touch(card);
+  if (to === "uploaded") card.done = { ...(card.done || {}), upload: true };
   save(`Move: ${card.title} to ${STATUSES.find(s => s[0] === to)[1]}`);
 }
 
@@ -334,6 +362,7 @@ function viewCard(c) {
       el("div", { class: "card-top muted small" }, el("span", { class: "chan" }, key(c.channel), chanTitle(c.channel)),
         c.effort ? el("span", { class: "pill" }, EFFORT[c.effort] || c.effort) : null),
       el("h2", { style: "margin:6px 0 4px" }, c.title),
+      turn(c) ? el("div", { style: "margin-bottom:4px" }, el("span", { class: "turn " + turn(c).who, style: "margin-top:0" }, turn(c).text)) : null,
       meta(c) ? el("div", null, meta(c)) : null,
       planned ? el("div", { class: "muted small" }, planned) : null,
       c.url ? el("div", null, el("a", { href: c.url, target: "_blank", rel: "noopener" }, "Open video")) : null),
@@ -341,7 +370,8 @@ function viewCard(c) {
     versionBlock(c),
     c.video ? feedbackBlock(c) : null,
     el("div", { class: "block" }, el("h3", null, "Stage"), seg),
-    el("div", { class: "block" }, el("h3", null, `Checklist ${doneCount(c)}/${STEPS.length}`), checks),
+    el("div", { class: "block" }, el("h3", null, `Checklist ${doneCount(c)}/${STEPS.length}`), checks,
+      el("div", { class: "muted small" }, "Claude ticks these as each step is finished. 업로드 is ticked when you move the card to Uploaded.")),
     c.score ? el("div", { class: "block" }, el("h3", null, `Recommendation ${c.score}/10`),
       c.scoreWhy ? el("p", { class: "text" }, c.scoreWhy) : null) : null,
     block("To do", c.todo),
@@ -492,7 +522,7 @@ function renderBody() {
       const n = doneCount(c);
       const node = el("div", { class: "card", draggable: "true", tabindex: "0", role: "button", onclick: () => viewCard(c) },
         el("div", { class: "card-top muted small" },
-          el("span", { class: "chan" }, key(c.channel), chanTitle(c.channel)), el("span", { class: "spacer" }),
+          el("span", { class: "chan" }, key(c.channel), flagOf(c.channel) ? null : chanTitle(c.channel)), el("span", { class: "spacer" }),
           c.star ? el("span", { class: "star", "aria-label": "Priority" }, "★") : null,
           c.video ? el("span", { class: "pill" }, `▶ v${c.version || 1}`) : null,
           c.score ? el("span", { class: "pill score" }, `${c.score}/10`) : null,
@@ -500,6 +530,7 @@ function renderBody() {
                         : el("span", { class: "pill" }, id === "uploaded" ? "Done" : `${n}/${STEPS.length}`)),
         el("div", { class: "title" }, c.title),
         meta(c) ? el("div", { class: "small" }, meta(c)) : null,
+        turn(c) ? el("div", null, el("span", { class: "turn " + turn(c).who }, turn(c).text)) : null,
         (c.thread || []).length ? el("div", { class: "small clamp", style: "margin-top:4px" },
             (c.thread.at(-1).who === "claude" ? "Claude replied: " : "Your feedback: ") + c.thread.at(-1).text)
           : c.todo ? el("div", { class: "small clamp", style: "margin-top:4px" }, "To do: " + c.todo)
