@@ -1,5 +1,5 @@
 {
- "updated": 1797094996,
+ "updated": 1797095088,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,7 +14,7 @@
      "id": "10CfAbjVUkM",
      "title": "서울역에서 부산역까지, 좌회전만 하면 몇 시간 걸릴까",
      "published": "2026-12-12T08:42:06Z",
-     "views": 9,
+     "views": 10,
      "likes": 1,
      "comments": 0
     }
@@ -35,7 +35,7 @@
      "title": "東京から大阪まで、高速料金0円で行くと得なのか",
      "published": "2026-12-12T17:02:30Z",
      "views": 0,
-     "likes": 0,
+     "likes": 1,
      "comments": 0
     },
     {
@@ -56,8 +56,16 @@
    "thumb": "https://yt3.ggpht.com/UFlyQqExqMZNYtzINITh-uTXhO95Q31XKSl-t3vLagdm3o2qLAashp5opgyqYzaYkbP9mzCw=s88-c-k-c0x00ffffff-no-rj",
    "subs": 0,
    "views": 0,
-   "videos": 1,
+   "videos": 2,
    "recent": [
+    {
+     "id": "46N3mS4fEvs",
+     "title": "How many countries can you drive through in one day?",
+     "published": "2026-12-12T17:04:03Z",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "m5hiR7Z12gk",
      "title": "Paris to Milan, left turns only",
@@ -75,7 +83,7 @@
    "title": "털뭉치센터",
    "thumb": "https://yt3.ggpht.com/bQWG5whoF2EuDSsiRTACIAQaxlhUUUvqI-ZPqMuhnH7FoRrWX4ALyoxptCoZ_YKi0Rw95kho=s88-c-k-c0x00ffffff-no-rj",
    "subs": 9,
-   "views": 7982,
+   "views": 7973,
    "videos": 6,
    "recent": [
     {
@@ -90,7 +98,7 @@
      "id": "M2NFX1vmgtc",
      "title": "네팔의 추운 밤, 모닥불 앞",
      "published": "2026-12-09T12:48:40Z",
-     "views": 1386,
+     "views": 1389,
      "likes": 17,
      "comments": 0
     },
