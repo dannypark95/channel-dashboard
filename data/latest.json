@@ -1,5 +1,5 @@
 {
- "updated": 1797106182,
+ "updated": 1797106790,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,9 +14,9 @@
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
      "published": "2026-12-12T17:06:09Z",
-     "views": 713,
+     "views": 815,
      "likes": 7,
-     "comments": 1
+     "comments": 2
     },
     {
      "id": "10CfAbjVUkM",
@@ -28,6 +28,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@박명진남",
+     "text": "길을 병신처럼 가내",
+     "published": "2026-12-12T20:12:14Z",
+     "videoId": "M78oHO0fvLs"
+    },
     {
      "author": "@iMerongg",
      "text": "억지ㅡ 개억지",
@@ -77,7 +83,7 @@
      "id": "46N3mS4fEvs",
      "title": "How many countries can you drive through in one day?",
      "published": "2026-12-12T17:04:03Z",
-     "views": 56,
+     "views": 58,
      "likes": 3,
      "comments": 0
     },
@@ -105,7 +111,7 @@
      "id": "3A1uaG8rgWI",
      "title": "강아지한테 손가락 욕 하면 생기는일",
      "published": "2026-12-12T18:03:43Z",
-     "views": 522,
+     "views": 635,
      "likes": 4,
      "comments": 0
     },
@@ -113,7 +119,7 @@
      "id": "-1l4H8JW23c",
      "title": "서서 자는 고양이 (?)",
      "published": "2026-12-09T17:13:34Z",
-     "views": 1304,
+     "views": 1303,
      "likes": 22,
      "comments": 0
     },
@@ -121,7 +127,7 @@
      "id": "M2NFX1vmgtc",
      "title": "네팔의 추운 밤, 모닥불 앞",
      "published": "2026-12-09T12:48:40Z",
-     "views": 1386,
+     "views": 1389,
      "likes": 17,
      "comments": 0
     },
