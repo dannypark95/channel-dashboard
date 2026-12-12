@@ -1,5 +1,5 @@
 {
- "updated": 1797094833,
+ "updated": 1797094996,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,7 +14,7 @@
      "id": "10CfAbjVUkM",
      "title": "서울역에서 부산역까지, 좌회전만 하면 몇 시간 걸릴까",
      "published": "2026-12-12T08:42:06Z",
-     "views": 10,
+     "views": 9,
      "likes": 1,
      "comments": 0
     }
@@ -28,8 +28,16 @@
    "thumb": "https://yt3.ggpht.com/xoO0HfA1LZPd_zBF3bCxxkdMyi50DgWe9LcKTQXAanZ0Mer7ropnEyYGRYazRVdfYUOT5HpQKg=s88-c-k-c0x00ffffff-no-rj",
    "subs": 0,
    "views": 0,
-   "videos": 1,
+   "videos": 2,
    "recent": [
+    {
+     "id": "e130GZMrF3Y",
+     "title": "東京から大阪まで、高速料金0円で行くと得なのか",
+     "published": "2026-12-12T17:02:30Z",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "enH4pjNL_As",
      "title": "東京駅から大阪駅まで、右折だけで行くと何時間かかる?",
@@ -67,7 +75,7 @@
    "title": "털뭉치센터",
    "thumb": "https://yt3.ggpht.com/bQWG5whoF2EuDSsiRTACIAQaxlhUUUvqI-ZPqMuhnH7FoRrWX4ALyoxptCoZ_YKi0Rw95kho=s88-c-k-c0x00ffffff-no-rj",
    "subs": 9,
-   "views": 7973,
+   "views": 7982,
    "videos": 6,
    "recent": [
     {
@@ -82,7 +90,7 @@
      "id": "M2NFX1vmgtc",
      "title": "네팔의 추운 밤, 모닥불 앞",
      "published": "2026-12-09T12:48:40Z",
-     "views": 1389,
+     "views": 1386,
      "likes": 17,
      "comments": 0
     },
