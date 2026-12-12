@@ -352,6 +352,41 @@ function feedbackBlock(c) {
     ta, el("div", { style: "display:flex;justify-content:flex-end" }, send));
 }
 
+// One-tap decisions, so a stage change does not need a written note.
+function actionBlock(c) {
+  const note = text => { c.thread = [...(c.thread || []), { who: "you", text, at: new Date().toISOString(), v: c.version || 1, auto: true }]; };
+  const go = (to, msg, text) => { c.status = to; if (text) note(text); touch(c); save(msg); viewCard(c); };
+  const asked = (c.thread || []).some(m => m.who !== "claude" && !m.done);
+  let main = null, side = null, hint = "";
+  if (c.status === "idea") {
+    main = el("button", { class: "primary", onclick: () => go("production", `Make: ${c.title}`, "Make this video.") }, "Make this video");
+    hint = "Moves the card to In production and asks Claude to make it.";
+  } else if (c.status === "production" && !c.video) {
+    if (!asked) main = el("button", { class: "primary", onclick: () => { note("Make this video."); touch(c); save(`Make: ${c.title}`); viewCard(c); } }, "Ask Claude to make it");
+    side = el("button", { onclick: () => go("idea", `Back to ideas: ${c.title}`) }, "Not now (back to Ideas)");
+    hint = asked ? "Claude has been asked to make this." : "";
+  } else if (c.status === "production" || c.status === "review") {
+    main = el("button", { class: "primary", onclick: () => {
+      for (const m of c.thread || []) if (m.who !== "claude" && !m.done) m.done = true;
+      go("ready", `Approve: ${c.title}`);
+    } }, "Approve · ready to upload");
+    side = el("button", { onclick: () => { const ta = $("dlg").querySelector("textarea.fb"); if (ta) { ta.scrollIntoView({ block: "center" }); ta.focus(); } } }, "Ask for changes");
+    hint = "Approve closes any open notes. To change something, write what in the feedback box.";
+  } else if (c.status === "ready") {
+    main = el("button", { class: "primary", onclick: () => {
+      const url = prompt("Paste the YouTube link (optional):", c.url || "");
+      if (url === null) return;
+      if (url.trim()) c.url = url.trim();
+      c.done = { ...(c.done || {}), upload: true };
+      go("uploaded", `Uploaded: ${c.title}`);
+    } }, "I uploaded this");
+    side = el("button", { onclick: () => go("review", `Back to review: ${c.title}`) }, "Back to review");
+  } else return null;
+  return el("div", { class: "block" },
+    el("div", { style: "display:flex;flex-wrap:wrap;gap:8px" }, main, side),
+    hint ? el("div", { class: "muted small" }, hint) : null);
+}
+
 function viewCard(c) {
   const dlg = $("dlg");
   const star = el("button", { class: "quiet", "aria-label": "Priority", onclick: () => { c.star = !c.star; touch(c); save(`Star: ${c.title}`); viewCard(c); } }, c.star ? "★" : "☆");
@@ -377,6 +412,7 @@ function viewCard(c) {
       planned ? el("div", { class: "muted small" }, planned) : null,
       c.url ? el("div", null, el("a", { href: c.url, target: "_blank", rel: "noopener" }, "Open video")) : null),
     videoBlock(c),
+    actionBlock(c),
     versionBlock(c),
     c.video ? feedbackBlock(c) : null,
     el("div", { class: "block" }, el("h3", null, "Stage"), seg),
