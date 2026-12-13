@@ -1,5 +1,5 @@
 {
- "updated": 1797135545,
+ "updated": 1797141382,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -8,8 +8,16 @@
    "thumb": "https://yt3.ggpht.com/eoXUoAa9I6hsTA1NZRII1DapZOzeV0SPV3_liYXfU6u4uXfuSyNPaHKE_rB1vNfyv7GZittF=s88-c-k-c0x00ffffff-no-rj",
    "subs": 4,
    "views": 1226,
-   "videos": 2,
+   "videos": 3,
    "recent": [
+    {
+     "id": "4V0q8REo2TU",
+     "title": "서울에서 부산까지, 시내버스만 타고 가면",
+     "published": "2026-12-13T05:55:25Z",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
@@ -48,14 +56,14 @@
    "title": "オンリールート ジャパン",
    "thumb": "https://yt3.ggpht.com/xoO0HfA1LZPd_zBF3bCxxkdMyi50DgWe9LcKTQXAanZ0Mer7ropnEyYGRYazRVdfYUOT5HpQKg=s88-c-k-c0x00ffffff-no-rj",
    "subs": 0,
-   "views": 19,
+   "views": 0,
    "videos": 2,
    "recent": [
     {
      "id": "e130GZMrF3Y",
      "title": "東京から大阪まで、高速料金0円で行くと得なのか",
      "published": "2026-12-12T17:02:30Z",
-     "views": 11,
+     "views": 14,
      "likes": 1,
      "comments": 0
     },
@@ -63,7 +71,7 @@
      "id": "enH4pjNL_As",
      "title": "東京駅から大阪駅まで、右折だけで行くと何時間かかる?",
      "published": "2026-12-12T08:44:43Z",
-     "views": 12,
+     "views": 13,
      "likes": 1,
      "comments": 0
     }
@@ -111,7 +119,7 @@
      "id": "3A1uaG8rgWI",
      "title": "강아지한테 손가락 욕 하면 생기는일",
      "published": "2026-12-12T18:03:43Z",
-     "views": 1231,
+     "views": 1229,
      "likes": 4,
      "comments": 0
     },
@@ -127,7 +135,7 @@
      "id": "M2NFX1vmgtc",
      "title": "네팔의 추운 밤, 모닥불 앞",
      "published": "2026-12-09T12:48:40Z",
-     "views": 1395,
+     "views": 1396,
      "likes": 18,
      "comments": 0
     },
