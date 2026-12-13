@@ -1,0 +1,28 @@
+name: Keep stats fresh
+
+# GitHub's own timer fires far less often than asked (once in a day on this repo), so this
+# run waits, starts "Fetch stats", then starts itself again. The timer below only restarts
+# the chain if it ever breaks.
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh workflow run fetch.yml
+      - run: sleep 780
+      - run: gh workflow run tick.yml
