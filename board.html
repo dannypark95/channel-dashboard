@@ -530,6 +530,7 @@ function viewCard(c) {
     block("Script in Korean", c.scriptKo),
     block("Video title", c.ytTitle, { copy: true }),
     block("Video description", c.ytDesc, { copy: true }),
+    block("First comment (posted after a public upload; pin it in the app)", c.ytComment, { copy: true }),
     block("Notes", c.notes),
     c.video ? null : feedbackBlock(c));
   dlg.replaceChildren(top, sheet);
@@ -566,6 +567,7 @@ function editCard(card) {
     f("scriptKo", "Script in Korean (translation)", "textarea", "tall"),
     f("ytTitle", "Video title", "text", "wide"),
     f("ytDesc", "Video description", "textarea", "wide"),
+    f("ytComment", "First comment", "textarea", "wide"),
     f("todo", "To do", "textarea", "wide"),
     f("planned", "Planned upload date", "date"), f("url", "Video link", "url"),
     f("notes", "Notes", "textarea", "wide"));
