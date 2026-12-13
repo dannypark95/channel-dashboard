@@ -1,5 +1,5 @@
 {
- "updated": 1797154349,
+ "updated": 1797155140,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,23 +14,23 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 870,
+     "views": 883,
      "likes": 9,
-     "comments": 2
+     "comments": 3
     },
     {
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
      "published": "2026-12-12T17:06:09Z",
-     "views": 1240,
-     "likes": 7,
+     "views": 1252,
+     "likes": 8,
      "comments": 4
     },
     {
      "id": "10CfAbjVUkM",
      "title": "서울역에서 부산역까지, 좌회전만 하면 몇 시간 걸릴까",
      "published": "2026-12-12T08:42:06Z",
-     "views": 14,
+     "views": 12,
      "likes": 1,
      "comments": 0
     }
@@ -75,9 +75,9 @@
      "id": "XXyYlr7HCDo",
      "title": "川崎から木更津まで、橋もトンネルも使わずに行けるのか",
      "published": "2026-12-13T05:57:04Z",
-     "views": 1,
+     "views": 3,
      "likes": 1,
-     "comments": 2
+     "comments": 1
     },
     {
      "id": "e130GZMrF3Y",
@@ -102,12 +102,6 @@
      "text": "橋もトンネルも使えないと、川崎から出られませんでした。\nみなさんの街は、橋なしでどこまで行けそうですか?",
      "published": "2026-12-13T06:49:09Z",
      "videoId": "XXyYlr7HCDo"
-    },
-    {
-     "author": "@onlyroute-japan",
-     "text": "橋もトンネルも使えないと、川崎から出られませんでした。\nみなさんの街は、橋なしでどこまで行けそうですか?",
-     "published": "2026-12-13T06:48:52Z",
-     "videoId": "XXyYlr7HCDo"
     }
    ]
   },
@@ -124,7 +118,7 @@
      "id": "by0m69zIQcc",
      "title": "London to Paris, hard turns only",
      "published": "2026-12-13T05:57:28Z",
-     "views": 432,
+     "views": 519,
      "likes": 8,
      "comments": 1
     },
@@ -183,7 +177,7 @@
      "id": "M2NFX1vmgtc",
      "title": "네팔의 추운 밤, 모닥불 앞",
      "published": "2026-12-09T12:48:40Z",
-     "views": 1401,
+     "views": 1399,
      "likes": 19,
      "comments": 0
     },
