@@ -1,5 +1,5 @@
 {
- "updated": 1797147950,
+ "updated": 1797148039,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -22,7 +22,7 @@
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
      "published": "2026-12-12T17:06:09Z",
-     "views": 1241,
+     "views": 1240,
      "likes": 7,
      "comments": 4
     },
@@ -69,9 +69,9 @@
      "id": "XXyYlr7HCDo",
      "title": "川崎から木更津まで、橋もトンネルも使わずに行けるのか",
      "published": "2026-12-13T05:57:04Z",
-     "views": 0,
-     "likes": 0,
-     "comments": 0
+     "views": 1,
+     "likes": 1,
+     "comments": 2
     },
     {
      "id": "e130GZMrF3Y",
@@ -85,7 +85,7 @@
      "id": "enH4pjNL_As",
      "title": "東京駅から大阪駅まで、右折だけで行くと何時間かかる?",
      "published": "2026-12-12T08:44:43Z",
-     "views": 12,
+     "views": 14,
      "likes": 1,
      "comments": 0
     }
@@ -118,15 +118,15 @@
      "id": "by0m69zIQcc",
      "title": "London to Paris, hard turns only",
      "published": "2026-12-13T05:57:28Z",
-     "views": 73,
-     "likes": 2,
+     "views": 77,
+     "likes": 3,
      "comments": 1
     },
     {
      "id": "46N3mS4fEvs",
      "title": "How many countries can you drive through in one day?",
      "published": "2026-12-12T17:04:03Z",
-     "views": 144,
+     "views": 147,
      "likes": 3,
      "comments": 0
     },
@@ -134,7 +134,7 @@
      "id": "m5hiR7Z12gk",
      "title": "Paris to Milan, left turns only",
      "published": "2026-12-12T08:45:09Z",
-     "views": 3,
+     "views": 4,
      "likes": 2,
      "comments": 0
     }
@@ -177,7 +177,7 @@
      "id": "M2NFX1vmgtc",
      "title": "네팔의 추운 밤, 모닥불 앞",
      "published": "2026-12-09T12:48:40Z",
-     "views": 1398,
+     "views": 1396,
      "likes": 18,
      "comments": 0
     },
