@@ -1,12 +1,12 @@
 {
- "updated": 1797141504,
+ "updated": 1797147674,
  "channels": [
   {
    "handle": "@onlyroute-korea",
    "id": "UCTdUvLM-7OgKf8yJRA2TKcw",
    "title": "온리루트 코리아",
    "thumb": "https://yt3.ggpht.com/eoXUoAa9I6hsTA1NZRII1DapZOzeV0SPV3_liYXfU6u4uXfuSyNPaHKE_rB1vNfyv7GZittF=s88-c-k-c0x00ffffff-no-rj",
-   "subs": 4,
+   "subs": 6,
    "views": 1226,
    "videos": 3,
    "recent": [
@@ -14,9 +14,9 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 0,
-     "likes": 0,
-     "comments": 0
+     "views": 437,
+     "likes": 5,
+     "comments": 1
     },
     {
      "id": "M78oHO0fvLs",
@@ -30,12 +30,18 @@
      "id": "10CfAbjVUkM",
      "title": "서울역에서 부산역까지, 좌회전만 하면 몇 시간 걸릴까",
      "published": "2026-12-12T08:42:06Z",
-     "views": 11,
+     "views": 12,
      "likes": 1,
      "comments": 0
     }
    ],
    "comments": [
+    {
+     "author": "@onlyroute-korea",
+     "text": "시내버스 21대, 16시간 50분. 4,200원 아끼려고 도전해 보실 분 있나요?\n시내버스만으로 가 보고 싶은 다른 구간도 댓글로 알려 주세요.",
+     "published": "2026-12-13T06:07:50Z",
+     "videoId": "4V0q8REo2TU"
+    },
     {
      "author": "@박명진남",
      "text": "길을 병신처럼 가내",
@@ -63,9 +69,9 @@
      "id": "XXyYlr7HCDo",
      "title": "川崎から木更津まで、橋もトンネルも使わずに行けるのか",
      "published": "2026-12-13T05:57:04Z",
-     "views": 0,
-     "likes": 0,
-     "comments": 0
+     "views": 1,
+     "likes": 1,
+     "comments": 2
     },
     {
      "id": "e130GZMrF3Y",
@@ -79,12 +85,25 @@
      "id": "enH4pjNL_As",
      "title": "東京駅から大阪駅まで、右折だけで行くと何時間かかる?",
      "published": "2026-12-12T08:44:43Z",
-     "views": 13,
+     "views": 14,
      "likes": 1,
      "comments": 0
     }
    ],
-   "comments": []
+   "comments": [
+    {
+     "author": "@onlyroute-japan",
+     "text": "橋もトンネルも使えないと、川崎から出られませんでした。\nみなさんの街は、橋なしでどこまで行けそうですか?",
+     "published": "2026-12-13T06:49:09Z",
+     "videoId": "XXyYlr7HCDo"
+    },
+    {
+     "author": "@onlyroute-japan",
+     "text": "橋もトンネルも使えないと、川崎から出られませんでした。\nみなさんの街は、橋なしでどこまで行けそうですか?",
+     "published": "2026-12-13T06:48:52Z",
+     "videoId": "XXyYlr7HCDo"
+    }
+   ]
   },
   {
    "handle": "@onlyroute-europe",
@@ -99,15 +118,15 @@
      "id": "by0m69zIQcc",
      "title": "London to Paris, hard turns only",
      "published": "2026-12-13T05:57:28Z",
-     "views": 0,
-     "likes": 0,
-     "comments": 0
+     "views": 62,
+     "likes": 2,
+     "comments": 1
     },
     {
      "id": "46N3mS4fEvs",
      "title": "How many countries can you drive through in one day?",
      "published": "2026-12-12T17:04:03Z",
-     "views": 147,
+     "views": 150,
      "likes": 3,
      "comments": 0
     },
@@ -115,12 +134,19 @@
      "id": "m5hiR7Z12gk",
      "title": "Paris to Milan, left turns only",
      "published": "2026-12-12T08:45:09Z",
-     "views": 3,
+     "views": 4,
      "likes": 2,
      "comments": 0
     }
    ],
-   "comments": []
+   "comments": [
+    {
+     "author": "@onlyroute-europe",
+     "text": "Why Parliament Square and not Big Ben? From right outside Big Ben, right turns alone never get you out.\nWhich crossing should we try next?",
+     "published": "2026-12-13T06:50:59Z",
+     "videoId": "by0m69zIQcc"
+    }
+   ]
   },
   {
    "handle": "@fluffballHQ",
