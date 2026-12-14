@@ -1,5 +1,5 @@
 {
- "updated": 1797239555,
+ "updated": 1797240338,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,9 +14,9 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 4684,
+     "views": 4754,
      "likes": 30,
-     "comments": 7
+     "comments": 8
     },
     {
      "id": "M78oHO0fvLs",
@@ -36,6 +36,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@user-ko2ns6im3h",
+     "text": "요즘 서울-부산 고속버스 4시간20분 안걸립니다. 더 걸려요.... 출발시간대마다 다른대 평일기준 평균 4시간35분~40분 소요됩니다. 현직 고속버스 기사입니다... \n\n안성까지 전용차로 혜택받고 무난히 갑니다. \n근대 안성 이후로 간쓸개 다내놓고 댕겨야 합니다. 특히 9시~11시 사이대는 화물차가 몰릴시간이라 시간 더 딜레이되요... 빌어먹을 지정차로제ㅠㅠㅠㅠㅠ 처음엔 불편하고 힘들었는데 지금은 그냥 몰라요.. 다 포기했어요~~~~ 달리든 겨댕기든 어찌됐든 가긴 가니까요..",
+     "published": "2026-12-14T09:14:28Z",
+     "videoId": "4V0q8REo2TU"
+    },
     {
      "author": "@fettyvxgf",
      "text": "혹? 요즘  손님 없다고 울상인 고속버스 사장?",
@@ -59,12 +65,6 @@
      "text": "시내버스 21대, 16시간 50분. 4,200원 아끼려고 도전해 보실 분 있나요?\n시내버스만으로 가 보고 싶은 다른 구간도 댓글로 알려 주세요.",
      "published": "2026-12-13T06:07:50Z",
      "videoId": "4V0q8REo2TU"
-    },
-    {
-     "author": "@박명진남",
-     "text": "길을 병신처럼 가내",
-     "published": "2026-12-12T20:12:14Z",
-     "videoId": "M78oHO0fvLs"
     }
    ]
   },
@@ -97,7 +97,7 @@
      "id": "enH4pjNL_As",
      "title": "東京駅から大阪駅まで、右折だけで行くと何時間かかる?",
      "published": "2026-12-12T08:44:43Z",
-     "views": 13,
+     "views": 15,
      "likes": 1,
      "comments": 0
     }
@@ -132,7 +132,7 @@
      "id": "46N3mS4fEvs",
      "title": "How many countries can you drive through in one day?",
      "published": "2026-12-12T17:04:03Z",
-     "views": 262,
+     "views": 263,
      "likes": 3,
      "comments": 0
     },
