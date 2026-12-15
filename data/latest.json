@@ -1,5 +1,5 @@
 {
- "updated": 1797328790,
+ "updated": 1797329582,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -8,13 +8,21 @@
    "thumb": "https://yt3.ggpht.com/eoXUoAa9I6hsTA1NZRII1DapZOzeV0SPV3_liYXfU6u4uXfuSyNPaHKE_rB1vNfyv7GZittF=s88-c-k-c0x00ffffff-no-rj",
    "subs": 13,
    "views": 12370,
-   "videos": 4,
+   "videos": 5,
    "recent": [
+    {
+     "id": "PpVatbdKE-0",
+     "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
+     "published": "2026-12-15T10:00:38Z",
+     "views": 4,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "ofpGIjiQeow",
      "title": "압구정에서 옥수까지, 강을 한 번도 안 건너고 갈 수 있을까",
      "published": "2026-12-14T10:00:35Z",
-     "views": 1311,
+     "views": 1354,
      "likes": 5,
      "comments": 0
     },
@@ -22,7 +30,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 10353,
+     "views": 10367,
      "likes": 49,
      "comments": 10
     },
@@ -30,7 +38,7 @@
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
      "published": "2026-12-12T17:06:09Z",
-     "views": 1268,
+     "views": 1269,
      "likes": 10,
      "comments": 4
     },
@@ -38,7 +46,7 @@
      "id": "10CfAbjVUkM",
      "title": "서울역에서 부산역까지, 좌회전만 하면 몇 시간 걸릴까",
      "published": "2026-12-12T08:42:06Z",
-     "views": 34,
+     "views": 35,
      "likes": 1,
      "comments": 0
     }
@@ -83,8 +91,16 @@
    "thumb": "https://yt3.ggpht.com/xoO0HfA1LZPd_zBF3bCxxkdMyi50DgWe9LcKTQXAanZ0Mer7ropnEyYGRYazRVdfYUOT5HpQKg=s88-c-k-c0x00ffffff-no-rj",
    "subs": 0,
    "views": 58,
-   "videos": 4,
+   "videos": 5,
    "recent": [
+    {
+     "id": "uurCEpS9nj8",
+     "title": "1日24時間、車でいくつの都府県を通れる?",
+     "published": "2026-12-15T10:00:13Z",
+     "views": 3,
+     "likes": 1,
+     "comments": 0
+    },
     {
      "id": "QY1lcF9jByY",
      "title": "もし橋が全部消えたら、東京23区はいくつの島になる?",
