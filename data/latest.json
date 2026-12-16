@@ -1,5 +1,5 @@
 {
- "updated": 1797383297,
+ "updated": 1797384089,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,9 +14,9 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 2510,
+     "views": 2608,
      "likes": 9,
-     "comments": 5
+     "comments": 6
     },
     {
      "id": "ofpGIjiQeow",
@@ -53,6 +53,12 @@
    ],
    "comments": [
     {
+     "author": "@asanm850",
+     "text": "일본 고속도로 한 번만 타보게 되도 우리나라 고속도로 얼마나 좋은지 모름\n톨비부터 속도 차선 넓이 등등 그냥 고속도로 타슈",
+     "published": "2026-12-16T01:18:49Z",
+     "videoId": "PpVatbdKE-0"
+    },
+    {
      "author": "@1850-s9x",
      "text": "기름값도 비교 해야죠",
      "published": "2026-12-16T00:21:52Z",
@@ -74,12 +80,6 @@
      "author": "@fettyvxgf",
      "text": "혹? 요즘  손님 없다고 울상인 고속버스 사장?",
      "published": "2026-12-13T21:53:12Z",
-     "videoId": "4V0q8REo2TU"
-    },
-    {
-     "author": "@궁달-s9r",
-     "text": "요센 평택,안성,진천,청주,보은중부선루튼데요?",
-     "published": "2026-12-13T11:02:10Z",
      "videoId": "4V0q8REo2TU"
     }
    ]
@@ -162,7 +162,7 @@
      "id": "X5ZtjNpB7f8",
      "title": "The longest stretch of Autobahn with no speed limit",
      "published": "2026-12-15T18:00:20Z",
-     "views": 1192,
+     "views": 1198,
      "likes": 9,
      "comments": 0
     },
@@ -170,7 +170,7 @@
      "id": "8-EQXz1nkdA",
      "title": "Three countries in 42 seconds: the country speedrun",
      "published": "2026-12-14T18:00:07Z",
-     "views": 399,
+     "views": 418,
      "likes": 3,
      "comments": 0
     },
@@ -178,7 +178,7 @@
      "id": "by0m69zIQcc",
      "title": "London to Paris, hard turns only",
      "published": "2026-12-13T05:57:28Z",
-     "views": 1229,
+     "views": 1231,
      "likes": 12,
      "comments": 1
     },
