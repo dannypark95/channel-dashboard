@@ -1,5 +1,5 @@
 {
- "updated": 1797420410,
+ "updated": 1797421202,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,7 +14,7 @@
      "id": "bPrj8AqdUac",
      "title": "서울에서 부산까지, 뭐가 제일 쌀까",
      "published": "2026-12-16T11:00:16Z",
-     "views": 10,
+     "views": 20,
      "likes": 1,
      "comments": 1
     },
@@ -22,7 +22,7 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 8047,
+     "views": 8198,
      "likes": 26,
      "comments": 11
     },
@@ -30,7 +30,7 @@
      "id": "ofpGIjiQeow",
      "title": "압구정에서 옥수까지, 강을 한 번도 안 건너고 갈 수 있을까",
      "published": "2026-12-14T10:00:35Z",
-     "views": 1755,
+     "views": 1758,
      "likes": 7,
      "comments": 0
     },
@@ -38,7 +38,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 13395,
+     "views": 13389,
      "likes": 53,
      "comments": 11
     },
@@ -46,7 +46,7 @@
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
      "published": "2026-12-12T17:06:09Z",
-     "views": 1340,
+     "views": 1337,
      "likes": 10,
      "comments": 4
     },
@@ -54,7 +54,7 @@
      "id": "10CfAbjVUkM",
      "title": "서울역에서 부산역까지, 좌회전만 하면 몇 시간 걸릴까",
      "published": "2026-12-12T08:42:06Z",
-     "views": 83,
+     "views": 82,
      "likes": 1,
      "comments": 0
     }
@@ -105,9 +105,9 @@
      "id": "xvverhmZ17U",
      "title": "東京→大阪、いちばん安いのは?",
      "published": "2026-12-16T11:00:09Z",
-     "views": 0,
-     "likes": 0,
-     "comments": 0
+     "views": 2,
+     "likes": 1,
+     "comments": 1
     },
     {
      "id": "uurCEpS9nj8",
@@ -121,7 +121,7 @@
      "id": "QY1lcF9jByY",
      "title": "もし橋が全部消えたら、東京23区はいくつの島になる?",
      "published": "2026-12-14T10:00:31Z",
-     "views": 1,
+     "views": 2,
      "likes": 1,
      "comments": 0
     },
@@ -137,7 +137,7 @@
      "id": "e130GZMrF3Y",
      "title": "東京から大阪まで、高速料金0円で行くと得なのか",
      "published": "2026-12-12T17:02:30Z",
-     "views": 49,
+     "views": 51,
      "likes": 1,
      "comments": 0
     },
@@ -151,6 +151,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@onlyroute-japan",
+     "text": "4人で乗っても、夜行バスには勝てませんでした。みなさんは東京〜大阪、何で移動しますか?\n車 16,200円 = 高速 10,840円(東京IC→吹田IC、ETC通常料金)+ ガソリン代 約5,360円(燃費15km/L、171.8円/Lで計算)\n深夜割引や休日割引を使えば、車はもう少し安くなります。駐車場代は入れていません。\n在来線は普通のきっぷの値段です。青春18きっぷ(この冬は3日間用10,000円、5日間用12,050円)を使い切る旅なら、もっと安くなります。\n新幹線はのぞみ指定席の通常料金で、早特やぷらっとこだまは入れていません。",
+     "published": "2026-12-16T11:36:46Z",
+     "videoId": "xvverhmZ17U"
+    },
     {
      "author": "@onlyroute-japan",
      "text": "休憩なしなら33都府県、2時間休むなら31都府県でした。もっと多く通れるルートを知っていたら、ぜひ教えてください。\n県境に触れただけでは数えず、3キロ以上入った県だけを数えています。",
@@ -178,7 +184,7 @@
      "id": "X5ZtjNpB7f8",
      "title": "The longest stretch of Autobahn with no speed limit",
      "published": "2026-12-15T18:00:20Z",
-     "views": 1260,
+     "views": 1254,
      "likes": 9,
      "comments": 0
     },
@@ -186,7 +192,7 @@
      "id": "8-EQXz1nkdA",
      "title": "Three countries in 42 seconds: the country speedrun",
      "published": "2026-12-14T18:00:07Z",
-     "views": 429,
+     "views": 426,
      "likes": 3,
      "comments": 0
     },
