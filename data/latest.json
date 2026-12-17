@@ -1,5 +1,5 @@
 {
- "updated": 1797482923,
+ "updated": 1797483712,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,7 +14,7 @@
      "id": "bPrj8AqdUac",
      "title": "서울에서 부산까지, 뭐가 제일 쌀까",
      "published": "2026-12-16T11:00:16Z",
-     "views": 1396,
+     "views": 1399,
      "likes": 5,
      "comments": 1
     },
@@ -22,9 +22,9 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 21005,
-     "likes": 47,
-     "comments": 21
+     "views": 21085,
+     "likes": 48,
+     "comments": 22
     },
     {
      "id": "ofpGIjiQeow",
@@ -38,7 +38,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 14112,
+     "views": 14156,
      "likes": 56,
      "comments": 11
     },
@@ -60,6 +60,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@찰진그랩",
+     "text": "기름값 아까우면 차를 왜 타냐??? 하여튼 서민새기뜰",
+     "published": "2026-12-17T04:59:19Z",
+     "videoId": "PpVatbdKE-0"
+    },
     {
      "author": "@jwbigsale",
      "text": "유류비 +시간 생각안하냐?",
@@ -83,12 +89,6 @@
      "text": "거리가 같으니 기름값이 같다는건 진짜 차 안타보신거죠?\n시동이 두시간이 더걸려있는데 공회전만으로도 많이먹고 급출발 급제동 생각하면 톨비보다 훨씬 더나와요",
      "published": "2026-12-16T11:45:47Z",
      "videoId": "PpVatbdKE-0"
-    },
-    {
-     "author": "@onlyroute-korea",
-     "text": "혼자면 기차, 셋부터는 자차. 여러분은 부산 갈 때 뭐 타고 가시나요?\n자차 81,950원 = 통행료 20,300원 + 기름값 61,650원 (네이버 지도, 차 없을 때 기준. 연비로는 약 12km/L)\n연비가 좋은 차나 통행료가 반값인 경차는 더 쌉니다. 주차비와 차량 유지비는 넣지 않았습니다.\nKTX와 무궁화호는 일반실 어른 정가, 고속버스는 일반고속 기준입니다. (2026년 12월)",
-     "published": "2026-12-16T11:18:19Z",
-     "videoId": "bPrj8AqdUac"
     }
    ]
   },
@@ -105,7 +105,7 @@
      "id": "xvverhmZ17U",
      "title": "東京→大阪、いちばん安いのは?",
      "published": "2026-12-16T11:00:09Z",
-     "views": 11,
+     "views": 12,
      "likes": 1,
      "comments": 1
     },
@@ -184,7 +184,7 @@
      "id": "X5ZtjNpB7f8",
      "title": "The longest stretch of Autobahn with no speed limit",
      "published": "2026-12-15T18:00:20Z",
-     "views": 1324,
+     "views": 1320,
      "likes": 9,
      "comments": 0
     },
