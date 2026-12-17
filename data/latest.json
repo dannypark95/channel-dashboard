@@ -1,5 +1,5 @@
 {
- "updated": 1797505189,
+ "updated": 1797505223,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,9 +14,9 @@
      "id": "EZ-x3UaXiBk",
      "title": "GTX-A가 다 이어지면 달라지는 세 가지",
      "published": "2026-12-17T10:59:12Z",
-     "views": 0,
-     "likes": 0,
-     "comments": 0
+     "views": 1,
+     "likes": 1,
+     "comments": 1
     },
     {
      "id": "bPrj8AqdUac",
@@ -38,7 +38,7 @@
      "id": "ofpGIjiQeow",
      "title": "압구정에서 옥수까지, 강을 한 번도 안 건너고 갈 수 있을까",
      "published": "2026-12-14T10:00:35Z",
-     "views": 1951,
+     "views": 1923,
      "likes": 7,
      "comments": 0
     },
@@ -54,7 +54,7 @@
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
      "published": "2026-12-12T17:06:09Z",
-     "views": 1367,
+     "views": 1368,
      "likes": 10,
      "comments": 4
     },
@@ -68,6 +68,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@onlyroute-korea",
+     "text": "이어진 뒤 시간은 공식 발표가 아니라 구간별 시간을 더한 값이고, 환승 대기는 빼고 계산했습니다 (서울역~수서 약 8분 기준).\n여러분 동네는 어디가 가까워질까요?",
+     "published": "2026-12-17T11:00:17Z",
+     "videoId": "EZ-x3UaXiBk"
+    },
     {
      "author": "@ultraman818144",
      "text": "300cc 이상 바이크도 좀 열어줘라",
@@ -90,12 +96,6 @@
      "author": "@가나다라마바사아-u7e",
      "text": "나는 집이 청도 인데 부산에 자주가서 한번씩 국도로 다닌다 고속도로 너무 지겨워서.. 근데 시간적으로 한시간이 더걸린다 시간 남는 사람만 이런거ㅠ해야됨.",
      "published": "2026-12-16T11:48:30Z",
-     "videoId": "PpVatbdKE-0"
-    },
-    {
-     "author": "@가나다라마바사아-u7e",
-     "text": "전기차는 천천히가면 할만하겠네 오히려 전비 아끼지.. 물로 오르락 내리락이 많아서 어떨진 몰라도",
-     "published": "2026-12-16T11:47:30Z",
      "videoId": "PpVatbdKE-0"
     }
    ]
