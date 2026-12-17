@@ -1,5 +1,5 @@
 {
- "updated": 1797484503,
+ "updated": 1797485296,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -22,9 +22,9 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 21099,
+     "views": 21172,
      "likes": 48,
-     "comments": 22
+     "comments": 23
     },
     {
      "id": "ofpGIjiQeow",
@@ -38,7 +38,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 14159,
+     "views": 14292,
      "likes": 56,
      "comments": 11
     },
@@ -60,6 +60,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@ultraman818144",
+     "text": "300cc 이상 바이크도 좀 열어줘라",
+     "published": "2026-12-17T05:16:05Z",
+     "videoId": "PpVatbdKE-0"
+    },
     {
      "author": "@찰진그랩",
      "text": "기름값 아까우면 차를 왜 타냐??? 하여튼 서민새기뜰",
@@ -83,12 +89,6 @@
      "text": "전기차는 천천히가면 할만하겠네 오히려 전비 아끼지.. 물로 오르락 내리락이 많아서 어떨진 몰라도",
      "published": "2026-12-16T11:47:30Z",
      "videoId": "PpVatbdKE-0"
-    },
-    {
-     "author": "@Weakop",
-     "text": "거리가 같으니 기름값이 같다는건 진짜 차 안타보신거죠?\n시동이 두시간이 더걸려있는데 공회전만으로도 많이먹고 급출발 급제동 생각하면 톨비보다 훨씬 더나와요",
-     "published": "2026-12-16T11:45:47Z",
-     "videoId": "PpVatbdKE-0"
     }
    ]
   },
@@ -98,14 +98,14 @@
    "title": "オンリールート ジャパン",
    "thumb": "https://yt3.ggpht.com/xoO0HfA1LZPd_zBF3bCxxkdMyi50DgWe9LcKTQXAanZ0Mer7ropnEyYGRYazRVdfYUOT5HpQKg=s88-c-k-c0x00ffffff-no-rj",
    "subs": 0,
-   "views": 74,
+   "views": 93,
    "videos": 6,
    "recent": [
     {
      "id": "xvverhmZ17U",
      "title": "東京→大阪、いちばん安いのは?",
      "published": "2026-12-16T11:00:09Z",
-     "views": 11,
+     "views": 12,
      "likes": 1,
      "comments": 1
     },
