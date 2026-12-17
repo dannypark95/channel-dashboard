@@ -1,5 +1,5 @@
 {
- "updated": 1797508195,
+ "updated": 1797508983,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,7 +14,7 @@
      "id": "EZ-x3UaXiBk",
      "title": "GTX-A가 다 이어지면 달라지는 세 가지",
      "published": "2026-12-17T10:59:12Z",
-     "views": 7,
+     "views": 6,
      "likes": 1,
      "comments": 1
     },
@@ -22,23 +22,23 @@
      "id": "bPrj8AqdUac",
      "title": "서울에서 부산까지, 뭐가 제일 쌀까",
      "published": "2026-12-16T11:00:16Z",
-     "views": 1520,
-     "likes": 9,
+     "views": 1509,
+     "likes": 8,
      "comments": 1
     },
     {
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 24748,
+     "views": 25027,
      "likes": 59,
-     "comments": 23
+     "comments": 24
     },
     {
      "id": "ofpGIjiQeow",
      "title": "압구정에서 옥수까지, 강을 한 번도 안 건너고 갈 수 있을까",
      "published": "2026-12-14T10:00:35Z",
-     "views": 1938,
+     "views": 1956,
      "likes": 7,
      "comments": 0
     },
@@ -46,8 +46,8 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 15175,
-     "likes": 57,
+     "views": 15256,
+     "likes": 56,
      "comments": 11
     },
     {
@@ -68,6 +68,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@제임슨반드",
+     "text": "경차는 반값이예유~ 딱 1만원나와유~ 그리고 고속도로가 오히려 적자입니다 ㅋㅋ",
+     "published": "2026-12-17T11:59:49Z",
+     "videoId": "PpVatbdKE-0"
+    },
     {
      "author": "@onlyroute-korea",
      "text": "이어진 뒤 시간은 공식 발표가 아니라 구간별 시간을 더한 값이고, 환승 대기는 빼고 계산했습니다 (서울역~수서 약 8분 기준).\n여러분 동네는 어디가 가까워질까요?",
@@ -90,12 +96,6 @@
      "author": "@jwbigsale",
      "text": "유류비 +시간 생각안하냐?",
      "published": "2026-12-16T18:21:28Z",
-     "videoId": "PpVatbdKE-0"
-    },
-    {
-     "author": "@가나다라마바사아-u7e",
-     "text": "나는 집이 청도 인데 부산에 자주가서 한번씩 국도로 다닌다 고속도로 너무 지겨워서.. 근데 시간적으로 한시간이 더걸린다 시간 남는 사람만 이런거ㅠ해야됨.",
-     "published": "2026-12-16T11:48:30Z",
      "videoId": "PpVatbdKE-0"
     }
    ]
