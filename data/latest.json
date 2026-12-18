@@ -1,5 +1,5 @@
 {
- "updated": 1797589210,
+ "updated": 1797589992,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,7 +14,7 @@
      "id": "mIlOaxlGrcw",
      "title": "제주도에 내 차 가져가면 이득일까",
      "published": "2026-12-18T10:00:17Z",
-     "views": 5,
+     "views": 9,
      "likes": 0,
      "comments": 0
     },
@@ -22,7 +22,7 @@
      "id": "EZ-x3UaXiBk",
      "title": "GTX-A가 다 이어지면 달라지는 세 가지",
      "published": "2026-12-17T10:59:12Z",
-     "views": 569,
+     "views": 581,
      "likes": 2,
      "comments": 1
     },
@@ -30,15 +30,15 @@
      "id": "bPrj8AqdUac",
      "title": "서울에서 부산까지, 뭐가 제일 쌀까",
      "published": "2026-12-16T11:00:16Z",
-     "views": 3609,
-     "likes": 19,
+     "views": 3622,
+     "likes": 20,
      "comments": 3
     },
     {
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 28747,
+     "views": 28752,
      "likes": 64,
      "comments": 27
     },
@@ -46,7 +46,7 @@
      "id": "ofpGIjiQeow",
      "title": "압구정에서 옥수까지, 강을 한 번도 안 건너고 갈 수 있을까",
      "published": "2026-12-14T10:00:35Z",
-     "views": 2005,
+     "views": 2011,
      "likes": 8,
      "comments": 0
     },
@@ -54,7 +54,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 16225,
+     "views": 16271,
      "likes": 59,
      "comments": 13
     },
@@ -62,7 +62,7 @@
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
      "published": "2026-12-12T17:06:09Z",
-     "views": 1396,
+     "views": 1392,
      "likes": 10,
      "comments": 4
     },
@@ -208,7 +208,7 @@
      "id": "GaeONx7xUmQ",
      "title": "The tunnel under the Brenner Pass: 80 minutes becomes 25",
      "published": "2026-12-17T18:00:21Z",
-     "views": 15,
+     "views": 12,
      "likes": 1,
      "comments": 0
     },
