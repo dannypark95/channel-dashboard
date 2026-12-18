@@ -1,5 +1,5 @@
 {
- "updated": 1797605105,
+ "updated": 1797605905,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,9 +14,9 @@
      "id": "mIlOaxlGrcw",
      "title": "제주도에 내 차 가져가면 이득일까",
      "published": "2026-12-18T10:00:17Z",
-     "views": 822,
+     "views": 869,
      "likes": 3,
-     "comments": 1
+     "comments": 2
     },
     {
      "id": "EZ-x3UaXiBk",
@@ -30,7 +30,7 @@
      "id": "bPrj8AqdUac",
      "title": "서울에서 부산까지, 뭐가 제일 쌀까",
      "published": "2026-12-16T11:00:16Z",
-     "views": 3880,
+     "views": 3892,
      "likes": 21,
      "comments": 3
     },
@@ -38,7 +38,7 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 29209,
+     "views": 29228,
      "likes": 64,
      "comments": 28
     },
@@ -77,6 +77,12 @@
    ],
    "comments": [
     {
+     "author": "@qkralstjD1...",
+     "text": "운전면허증도 없어서 택시타고 댕기는 1인..",
+     "published": "2026-12-18T14:55:56Z",
+     "videoId": "mIlOaxlGrcw"
+    },
+    {
      "author": "@lilili-k-x6n",
      "text": "이렁거  보면 잼있음",
      "published": "2026-12-18T12:45:54Z",
@@ -99,12 +105,6 @@
      "text": "전기차타면 3만원에 감",
      "published": "2026-12-18T05:24:59Z",
      "videoId": "bPrj8AqdUac"
-    },
-    {
-     "author": "@노나비-g5f",
-     "text": "자전거로가면  무료  통행료  유지비 없음  숙박비와 음식값 수리비만 있으면 됨",
-     "published": "2026-12-17T15:56:41Z",
-     "videoId": "4V0q8REo2TU"
     }
    ]
   },
@@ -208,7 +208,7 @@
      "id": "GaeONx7xUmQ",
      "title": "The tunnel under the Brenner Pass: 80 minutes becomes 25",
      "published": "2026-12-17T18:00:21Z",
-     "views": 19,
+     "views": 20,
      "likes": 2,
      "comments": 0
     },
