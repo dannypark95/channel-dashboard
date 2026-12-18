@@ -1,5 +1,5 @@
 {
- "updated": 1797577223,
+ "updated": 1797578060,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -22,9 +22,9 @@
      "id": "bPrj8AqdUac",
      "title": "서울에서 부산까지, 뭐가 제일 쌀까",
      "published": "2026-12-16T11:00:16Z",
-     "views": 3020,
+     "views": 3143,
      "likes": 16,
-     "comments": 2
+     "comments": 3
     },
     {
      "id": "PpVatbdKE-0",
@@ -69,6 +69,12 @@
    ],
    "comments": [
     {
+     "author": "@만능집수리-k3b",
+     "text": "운전하는 인건비 빼냐 운전하는 놈 디진다",
+     "published": "2026-12-18T07:02:48Z",
+     "videoId": "bPrj8AqdUac"
+    },
+    {
      "author": "@결도남-m7b",
      "text": "전기차타면 3만원에 감",
      "published": "2026-12-18T05:24:59Z",
@@ -91,12 +97,6 @@
      "text": "경차는 반값이예유~ 딱 1만원나와유~ 그리고 고속도로가 오히려 적자입니다 ㅋㅋ",
      "published": "2026-12-17T11:59:49Z",
      "videoId": "PpVatbdKE-0"
-    },
-    {
-     "author": "@onlyroute-korea",
-     "text": "이어진 뒤 시간은 공식 발표가 아니라 구간별 시간을 더한 값이고, 환승 대기는 빼고 계산했습니다 (서울역~수서 약 8분 기준).\n여러분 동네는 어디가 가까워질까요?",
-     "published": "2026-12-17T11:00:17Z",
-     "videoId": "EZ-x3UaXiBk"
     }
    ]
   },
