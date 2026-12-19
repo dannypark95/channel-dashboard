@@ -1,5 +1,5 @@
 {
- "updated": 1797676754,
+ "updated": 1797677560,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -8,8 +8,16 @@
    "thumb": "https://yt3.ggpht.com/eoXUoAa9I6hsTA1NZRII1DapZOzeV0SPV3_liYXfU6u4uXfuSyNPaHKE_rB1vNfyv7GZittF=s88-c-k-c0x00ffffff-no-rj",
    "subs": 39,
    "views": 56690,
-   "videos": 8,
+   "videos": 9,
    "recent": [
+    {
+     "id": "GzZnYDUXKoc",
+     "title": "서울에서 부산까지, 휴게소를 전부 들르면 몇 시간 걸릴까",
+     "published": "2026-12-19T10:45:55Z",
+     "views": 90,
+     "likes": 1,
+     "comments": 1
+    },
     {
      "id": "mIlOaxlGrcw",
      "title": "제주도에 내 차 가져가면 이득일까",
@@ -22,7 +30,7 @@
      "id": "EZ-x3UaXiBk",
      "title": "GTX-A가 다 이어지면 달라지는 세 가지",
      "published": "2026-12-17T10:59:12Z",
-     "views": 1080,
+     "views": 1074,
      "likes": 5,
      "comments": 1
     },
@@ -30,7 +38,7 @@
      "id": "bPrj8AqdUac",
      "title": "서울에서 부산까지, 뭐가 제일 쌀까",
      "published": "2026-12-16T11:00:16Z",
-     "views": 4609,
+     "views": 4623,
      "likes": 25,
      "comments": 5
     },
@@ -38,7 +46,7 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 31278,
+     "views": 31316,
      "likes": 67,
      "comments": 28
     },
@@ -46,7 +54,7 @@
      "id": "ofpGIjiQeow",
      "title": "압구정에서 옥수까지, 강을 한 번도 안 건너고 갈 수 있을까",
      "published": "2026-12-14T10:00:35Z",
-     "views": 2042,
+     "views": 2046,
      "likes": 8,
      "comments": 0
     },
@@ -54,7 +62,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 17274,
+     "views": 17256,
      "likes": 61,
      "comments": 13
     },
@@ -70,12 +78,18 @@
      "id": "10CfAbjVUkM",
      "title": "서울역에서 부산역까지, 좌회전만 하면 몇 시간 걸릴까",
      "published": "2026-12-12T08:42:06Z",
-     "views": 163,
+     "views": 165,
      "likes": 2,
      "comments": 0
     }
    ],
    "comments": [
+    {
+     "author": "@onlyroute-korea",
+     "text": "경부고속도로 휴게소, 여러분은 어디를 꼭 들르시나요?\n한 곳에 15분은 제가 정한 기준입니다. 호두과자 줄이 길면 더 걸립니다.",
+     "published": "2026-12-19T10:47:06Z",
+     "videoId": "GzZnYDUXKoc"
+    },
     {
      "author": "@노나비-g5f",
      "text": "자전거가1등\n자전거는 수리비만 있으면 되니  오래  걸리지만",
@@ -99,12 +113,6 @@
      "text": "이렁거  보면 잼있음",
      "published": "2026-12-18T12:45:54Z",
      "videoId": "PpVatbdKE-0"
-    },
-    {
-     "author": "@onlyroute-korea",
-     "text": "넷이 가도 비행기가 더 쌌습니다. 여러분은 제주도에 차 가져가 보셨나요?\n항공권은 김포-제주 왕복 평균 108,276원(카약, 최근 12개월)으로 계산했습니다. 특가면 더 싸고, 성수기 주말이면 훨씬 비쌉니다.\n내 차+배 527,234원 = 완도 차량 선적 왕복 268,580원(준중형, 평일 1회+휴일 1회) + 서울-완도 통행료·기름값 왕복 166,044원 + 승선권 왕복 62,650원 + 섬 한 바퀴 기름값 29,960원\n렌터카는 아반떼 2일 54,200원(비수기 최저가, 보험 제외) 기준이고, 숙박비와 주차비는 넣지 않았습니다. 배 요금에는 유류할증료와 터미널 이용료가 따로 붙습니다.\n보름 기준은 렌터카 하루 27,100원을 날짜만큼 곱해 계산했습니다. 장기 할인을 받으면 더 늦어지고, 보험을 넣거나 성수기면 더 빨라집니다.",
-     "published": "2026-12-18T10:52:17Z",
-     "videoId": "mIlOaxlGrcw"
     }
    ]
   },
@@ -208,7 +216,7 @@
      "id": "GaeONx7xUmQ",
      "title": "The tunnel under the Brenner Pass: 80 minutes becomes 25",
      "published": "2026-12-17T18:00:21Z",
-     "views": 44,
+     "views": 47,
      "likes": 2,
      "comments": 0
     },
