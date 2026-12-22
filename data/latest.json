@@ -1,5 +1,5 @@
 {
- "updated": 1797933720,
+ "updated": 1797934524,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,15 +14,15 @@
      "id": "GzZnYDUXKoc",
      "title": "서울에서 부산까지, 휴게소를 전부 들르면 몇 시간 걸릴까",
      "published": "2026-12-19T10:45:55Z",
-     "views": 3632,
+     "views": 3636,
      "likes": 13,
-     "comments": 2
+     "comments": 3
     },
     {
      "id": "mIlOaxlGrcw",
      "title": "제주도에 내 차 가져가면 이득일까",
      "published": "2026-12-18T10:00:17Z",
-     "views": 3306,
+     "views": 3340,
      "likes": 10,
      "comments": 3
     },
@@ -46,7 +46,7 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 36299,
+     "views": 36445,
      "likes": 74,
      "comments": 30
     },
@@ -62,7 +62,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 18937,
+     "views": 19012,
      "likes": 66,
      "comments": 14
     },
@@ -70,7 +70,7 @@
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
      "published": "2026-12-12T17:06:09Z",
-     "views": 1435,
+     "views": 1437,
      "likes": 12,
      "comments": 4
     },
@@ -84,6 +84,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@민주-i7x",
+     "text": "옥천 후게소 로또시라",
+     "published": "2026-12-22T10:07:59Z",
+     "videoId": "GzZnYDUXKoc"
+    },
     {
      "author": "@whatsupjun",
      "text": "미국 인터스테이트 타면 한번 주유하면 다음주유까지 달린다!",
@@ -107,12 +113,6 @@
      "text": "그냥 자전거 타면  돈 쓸일이 거의 없지\n기름 값 0원 통행료 0원 수리비는 부품마다  다름\n숙박비 식사비만 있으면 됨",
      "published": "2026-12-19T11:36:03Z",
      "videoId": "4V0q8REo2TU"
-    },
-    {
-     "author": "@onlyroute-korea",
-     "text": "경부고속도로 휴게소, 여러분은 어디를 꼭 들르시나요?\n한 곳에 15분은 제가 정한 기준입니다. 호두과자 줄이 길면 더 걸립니다.",
-     "published": "2026-12-19T10:47:06Z",
-     "videoId": "GzZnYDUXKoc"
     }
    ]
   },
