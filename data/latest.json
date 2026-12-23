@@ -1,5 +1,5 @@
 {
- "updated": 1798060103,
+ "updated": 1798060895,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,7 +14,7 @@
      "id": "08cHQPTFoVI",
      "title": "서울에서 부산까지, 경차·전기차·일반차 통행료와 기름값",
      "published": "2026-12-23T13:50:51Z",
-     "views": 816,
+     "views": 1121,
      "likes": 1,
      "comments": 0
     },
@@ -30,7 +30,7 @@
      "id": "mIlOaxlGrcw",
      "title": "제주도에 내 차 가져가면 이득일까",
      "published": "2026-12-18T10:00:17Z",
-     "views": 3625,
+     "views": 3624,
      "likes": 10,
      "comments": 3
     },
@@ -38,7 +38,7 @@
      "id": "EZ-x3UaXiBk",
      "title": "GTX-A가 다 이어지면 달라지는 세 가지",
      "published": "2026-12-17T10:59:12Z",
-     "views": 1292,
+     "views": 1295,
      "likes": 6,
      "comments": 1
     },
@@ -54,15 +54,15 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 37013,
+     "views": 37039,
      "likes": 74,
-     "comments": 30
+     "comments": 31
     },
     {
      "id": "ofpGIjiQeow",
      "title": "압구정에서 옥수까지, 강을 한 번도 안 건너고 갈 수 있을까",
      "published": "2026-12-14T10:00:35Z",
-     "views": 2186,
+     "views": 2187,
      "likes": 8,
      "comments": 0
     },
@@ -70,7 +70,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 19878,
+     "views": 19882,
      "likes": 67,
      "comments": 14
     },
@@ -78,7 +78,7 @@
      "id": "M78oHO0fvLs",
      "title": "압구정에서 옥수까지, 한강 다리를 못 건넌다면",
      "published": "2026-12-12T17:06:09Z",
-     "views": 1443,
+     "views": 1444,
      "likes": 12,
      "comments": 4
     },
@@ -92,6 +92,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@lapromesse5880",
+     "text": "부산기준 울산.창원.김해.경주.진주.고성은 국도로 갈만한대 그 이후는 어후... 고속도로타자",
+     "published": "2026-12-23T21:21:20Z",
+     "videoId": "PpVatbdKE-0"
+    },
     {
      "author": "@민주-i7x",
      "text": "옥천 후게소 로또시라",
@@ -115,12 +121,6 @@
      "text": "안녕하세요",
      "published": "2026-12-20T09:26:18Z",
      "videoId": "10CfAbjVUkM"
-    },
-    {
-     "author": "@노나비-g5f",
-     "text": "그냥 자전거 타면  돈 쓸일이 거의 없지\n기름 값 0원 통행료 0원 수리비는 부품마다  다름\n숙박비 식사비만 있으면 됨",
-     "published": "2026-12-19T11:36:03Z",
-     "videoId": "4V0q8REo2TU"
     }
    ]
   },
