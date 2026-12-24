@@ -1,5 +1,5 @@
 {
- "updated": 1798127677,
+ "updated": 1798128471,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -8,13 +8,21 @@
    "thumb": "https://yt3.ggpht.com/eoXUoAa9I6hsTA1NZRII1DapZOzeV0SPV3_liYXfU6u4uXfuSyNPaHKE_rB1vNfyv7GZittF=s88-c-k-c0x00ffffff-no-rj",
    "subs": 50,
    "views": 77453,
-   "videos": 10,
+   "videos": 11,
    "recent": [
+    {
+     "id": "cvTAo17eMNs",
+     "title": "산타가 썰매 대신 차를 몬다면, 기름값은 얼마일까",
+     "published": "2026-12-24T16:00:08Z",
+     "views": 107,
+     "likes": 1,
+     "comments": 1
+    },
     {
      "id": "08cHQPTFoVI",
      "title": "서울에서 부산까지, 경차·전기차·일반차 통행료와 기름값",
      "published": "2026-12-23T13:50:51Z",
-     "views": 1454,
+     "views": 1467,
      "likes": 3,
      "comments": 0
     },
@@ -22,7 +30,7 @@
      "id": "GzZnYDUXKoc",
      "title": "서울에서 부산까지, 휴게소를 전부 들르면 몇 시간 걸릴까",
      "published": "2026-12-19T10:45:55Z",
-     "views": 4200,
+     "views": 4171,
      "likes": 14,
      "comments": 3
     },
@@ -30,7 +38,7 @@
      "id": "mIlOaxlGrcw",
      "title": "제주도에 내 차 가져가면 이득일까",
      "published": "2026-12-18T10:00:17Z",
-     "views": 3636,
+     "views": 3634,
      "likes": 10,
      "comments": 3
     },
@@ -38,7 +46,7 @@
      "id": "EZ-x3UaXiBk",
      "title": "GTX-A가 다 이어지면 달라지는 세 가지",
      "published": "2026-12-17T10:59:12Z",
-     "views": 1313,
+     "views": 1312,
      "likes": 6,
      "comments": 1
     },
@@ -54,7 +62,7 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 37282,
+     "views": 37297,
      "likes": 76,
      "comments": 31
     },
@@ -70,7 +78,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 19969,
+     "views": 19955,
      "likes": 68,
      "comments": 14
     },
@@ -92,6 +100,12 @@
     }
    ],
    "comments": [
+    {
+     "author": "@onlyroute-korea",
+     "text": "올해 받고 싶은 선물은 뭔가요? 전국의 모든 산타분들, 감사합니다.\n아이들 수는 0~17세 664만 4,957명(행정안전부, 2025년), 도로 길이는 전국 도로 총연장 116,775km(국토교통부, 2025년 말)입니다.\n기름값은 아반떼 2.0 복합 연비 14.3km/L, 휘발유 1,833.5원/L로 계산해 약 1,497만 원입니다.\n시간은 시속 60km로 쉬지 않고 달린다고 가정했습니다. 116,775km ÷ 60 = 1,946시간, 81일입니다.\n메리 크리스마스!",
+     "published": "2026-12-24T16:00:21Z",
+     "videoId": "cvTAo17eMNs"
+    },
     {
      "author": "@lapromesse5880",
      "text": "부산기준 울산.창원.김해.경주.진주.고성은 국도로 갈만한대 그 이후는 어후... 고속도로타자",
@@ -115,12 +129,6 @@
      "text": "그 돈이면 KTX타고 편안하게 갔다가. \n하루 3만원짜리 고형 랜트카 쓰는게 최고더라.",
      "published": "2026-12-21T03:47:11Z",
      "videoId": "PpVatbdKE-0"
-    },
-    {
-     "author": "@부산교덕",
-     "text": "안녕하세요",
-     "published": "2026-12-20T09:26:18Z",
-     "videoId": "10CfAbjVUkM"
     }
    ]
   },
@@ -130,7 +138,7 @@
    "title": "オンリールート ジャパン",
    "thumb": "https://yt3.ggpht.com/xoO0HfA1LZPd_zBF3bCxxkdMyi50DgWe9LcKTQXAanZ0Mer7ropnEyYGRYazRVdfYUOT5HpQKg=s88-c-k-c0x00ffffff-no-rj",
    "subs": 0,
-   "views": 196,
+   "views": 197,
    "videos": 7,
    "recent": [
     {
@@ -217,7 +225,7 @@
    "title": "Only Route Europe",
    "thumb": "https://yt3.ggpht.com/UFlyQqExqMZNYtzINITh-uTXhO95Q31XKSl-t3vLagdm3o2qLAashp5opgyqYzaYkbP9mzCw=s88-c-k-c0x00ffffff-no-rj",
    "subs": 2,
-   "views": 3361,
+   "views": 3367,
    "videos": 6,
    "recent": [
     {
@@ -291,7 +299,7 @@
      "id": "3A1uaG8rgWI",
      "title": "강아지한테 손가락 욕 하면 생기는일",
      "published": "2026-12-12T18:03:43Z",
-     "views": 1260,
+     "views": 1261,
      "likes": 4,
      "comments": 0
     },
@@ -323,7 +331,7 @@
      "id": "2Ivf3bHJ4dw",
      "title": "통통한 주먹밥 판다 화화의 하찮은 순간",
      "published": "2026-12-07T02:50:02Z",
-     "views": 1274,
+     "views": 1273,
      "likes": 16,
      "comments": 0
     },
