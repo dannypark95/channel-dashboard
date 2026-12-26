@@ -1,12 +1,12 @@
 {
- "updated": 1798283425,
+ "updated": 1798284215,
  "channels": [
   {
    "handle": "@onlyroute-korea",
    "id": "UCTdUvLM-7OgKf8yJRA2TKcw",
    "title": "온리루트 코리아",
    "thumb": "https://yt3.ggpht.com/eoXUoAa9I6hsTA1NZRII1DapZOzeV0SPV3_liYXfU6u4uXfuSyNPaHKE_rB1vNfyv7GZittF=s88-c-k-c0x00ffffff-no-rj",
-   "subs": 52,
+   "subs": 53,
    "views": 80216,
    "videos": 12,
    "recent": [
@@ -14,15 +14,15 @@
      "id": "4gVYvJ3mczs",
      "title": "기름값 5만 원만 있다면, 서울에서 어디까지 갈 수 있을까",
      "published": "2026-12-26T10:00:03Z",
-     "views": 3,
-     "likes": 0,
-     "comments": 0
+     "views": 220,
+     "likes": 1,
+     "comments": 1
     },
     {
      "id": "cvTAo17eMNs",
      "title": "산타가 썰매 대신 차를 몬다면, 기름값은 얼마일까",
      "published": "2026-12-24T16:00:08Z",
-     "views": 1008,
+     "views": 1118,
      "likes": 1,
      "comments": 1
     },
@@ -30,7 +30,7 @@
      "id": "08cHQPTFoVI",
      "title": "서울에서 부산까지, 경차·전기차·일반차 통행료와 기름값",
      "published": "2026-12-23T13:50:51Z",
-     "views": 1738,
+     "views": 1742,
      "likes": 3,
      "comments": 0
     },
@@ -38,7 +38,7 @@
      "id": "GzZnYDUXKoc",
      "title": "서울에서 부산까지, 휴게소를 전부 들르면 몇 시간 걸릴까",
      "published": "2026-12-19T10:45:55Z",
-     "views": 4313,
+     "views": 4312,
      "likes": 14,
      "comments": 3
     },
@@ -54,7 +54,7 @@
      "id": "EZ-x3UaXiBk",
      "title": "GTX-A가 다 이어지면 달라지는 세 가지",
      "published": "2026-12-17T10:59:12Z",
-     "views": 1370,
+     "views": 1372,
      "likes": 7,
      "comments": 1
     },
@@ -70,7 +70,7 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 38298,
+     "views": 38343,
      "likes": 78,
      "comments": 31
     },
@@ -86,7 +86,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 20098,
+     "views": 20105,
      "likes": 68,
      "comments": 14
     },
@@ -110,6 +110,12 @@
    "comments": [
     {
      "author": "@onlyroute-korea",
+     "text": "여러분 차는 5만 원으로 어디까지 가나요?\n50,000원 ÷ 휘발유 1,833.5원/L(12월 셋째 주 전국 평균) = 27.3리터로 계산했습니다.\n아반떼 2.0 공인 고속도로 연비 17.3km/L면 472km, 복합 연비 14.3km/L면 390km입니다.\n서울역에서 땅끝마을까지는 433km(네이버 지도), 부산역까지는 400km입니다.\n통행료는 따로입니다. 땅끝마을까지 20,100원, 부산까지 20,300원.\n실제 연비는 속도, 날씨, 짐에 따라 달라집니다.",
+     "published": "2026-12-26T11:15:16Z",
+     "videoId": "4gVYvJ3mczs"
+    },
+    {
+     "author": "@onlyroute-korea",
      "text": "올해 받고 싶은 선물은 뭔가요? 전국의 모든 산타분들, 감사합니다.\n아이들 수는 0~17세 664만 4,957명(행정안전부, 2025년), 도로 길이는 전국 도로 총연장 116,775km(국토교통부, 2025년 말)입니다.\n기름값은 아반떼 2.0 복합 연비 14.3km/L, 휘발유 1,833.5원/L로 계산해 약 1,497만 원입니다.\n시간은 시속 60km로 쉬지 않고 달린다고 가정했습니다. 116,775km ÷ 60 = 1,946시간, 81일입니다.\n메리 크리스마스!",
      "published": "2026-12-24T16:00:21Z",
      "videoId": "cvTAo17eMNs"
@@ -131,12 +137,6 @@
      "text": "미국 인터스테이트 타면 한번 주유하면 다음주유까지 달린다!",
      "published": "2026-12-21T11:48:08Z",
      "videoId": "GzZnYDUXKoc"
-    },
-    {
-     "author": "@segomam",
-     "text": "그 돈이면 KTX타고 편안하게 갔다가. \n하루 3만원짜리 고형 랜트카 쓰는게 최고더라.",
-     "published": "2026-12-21T03:47:11Z",
-     "videoId": "PpVatbdKE-0"
     }
    ]
   },
