@@ -1,5 +1,5 @@
 {
- "updated": 1798475024,
+ "updated": 1798475817,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -7,22 +7,22 @@
    "title": "온리루트 코리아",
    "thumb": "https://yt3.ggpht.com/eoXUoAa9I6hsTA1NZRII1DapZOzeV0SPV3_liYXfU6u4uXfuSyNPaHKE_rB1vNfyv7GZittF=s88-c-k-c0x00ffffff-no-rj",
    "subs": 57,
-   "views": 85107,
+   "views": 85303,
    "videos": 14,
    "recent": [
     {
      "id": "jMPf65wv2Fw",
      "title": "서울에서 부산까지, 걸어가면 며칠 걸릴까",
      "published": "2026-12-28T10:00:31Z",
-     "views": 1557,
+     "views": 1589,
      "likes": 6,
-     "comments": 0
+     "comments": 1
     },
     {
      "id": "RaOcD9PU2uo",
      "title": "기름값 5만 원으로, 서울에서 어디까지 다녀올 수 있을까",
      "published": "2026-12-27T10:00:20Z",
-     "views": 1370,
+     "views": 1374,
      "likes": 3,
      "comments": 0
     },
@@ -30,7 +30,7 @@
      "id": "4gVYvJ3mczs",
      "title": "기름값 5만 원만 있다면, 서울에서 어디까지 갈 수 있을까",
      "published": "2026-12-26T10:00:03Z",
-     "views": 2604,
+     "views": 2603,
      "likes": 6,
      "comments": 1
     },
@@ -54,7 +54,7 @@
      "id": "GzZnYDUXKoc",
      "title": "서울에서 부산까지, 휴게소를 전부 들르면 몇 시간 걸릴까",
      "published": "2026-12-19T10:45:55Z",
-     "views": 4364,
+     "views": 4363,
      "likes": 14,
      "comments": 3
     },
@@ -62,7 +62,7 @@
      "id": "mIlOaxlGrcw",
      "title": "제주도에 내 차 가져가면 이득일까",
      "published": "2026-12-18T10:00:17Z",
-     "views": 3701,
+     "views": 3704,
      "likes": 10,
      "comments": 3
     },
@@ -86,7 +86,7 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 38748,
+     "views": 38753,
      "likes": 78,
      "comments": 31
     },
@@ -102,7 +102,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 20258,
+     "views": 20266,
      "likes": 68,
      "comments": 14
     },
@@ -126,6 +126,12 @@
    "comments": [
     {
      "author": "@onlyroute-korea",
+     "text": "여러분이라면 어디까지 걸어 보시겠어요?\n960리는 한국민족문화대백과, 380km와 열나흘 길은 신문 기사 기준입니다. 숙박지 순서는 신정일 《영남대로》 목차를 따랐습니다.\n지도의 선은 그 숙박지를 지금의 길로 이은 것이라 약 430km로 옛길보다 깁니다.\n문경새재는 영남 선비들이 과거를 보러 넘던 고개로 알려져 있습니다.\n요즘 걸은 분들의 기록은 14일에서 17일 사이였습니다.",
+     "published": "2026-12-28T16:27:26Z",
+     "videoId": "jMPf65wv2Fw"
+    },
+    {
+     "author": "@onlyroute-korea",
      "text": "여러분 차는 5만 원으로 어디까지 가나요?\n50,000원 ÷ 휘발유 1,833.5원/L(12월 셋째 주 전국 평균) = 27.3리터로 계산했습니다.\n아반떼 2.0 공인 고속도로 연비 17.3km/L면 472km, 복합 연비 14.3km/L면 390km입니다.\n서울역에서 땅끝마을까지는 433km(네이버 지도), 부산역까지는 400km입니다.\n통행료는 따로입니다. 땅끝마을까지 20,100원, 부산까지 20,300원.\n실제 연비는 속도, 날씨, 짐에 따라 달라집니다.",
      "published": "2026-12-26T11:15:16Z",
      "videoId": "4gVYvJ3mczs"
@@ -146,12 +152,6 @@
      "author": "@민주-i7x",
      "text": "옥천 후게소 로또시라",
      "published": "2026-12-22T10:07:59Z",
-     "videoId": "GzZnYDUXKoc"
-    },
-    {
-     "author": "@whatsupjun",
-     "text": "미국 인터스테이트 타면 한번 주유하면 다음주유까지 달린다!",
-     "published": "2026-12-21T11:48:08Z",
      "videoId": "GzZnYDUXKoc"
     }
    ]
@@ -209,7 +209,7 @@
      "id": "e130GZMrF3Y",
      "title": "東京から大阪まで、高速料金0円で行くと得なのか",
      "published": "2026-12-12T17:02:30Z",
-     "views": 111,
+     "views": 107,
      "likes": 1,
      "comments": 0
     },
@@ -249,7 +249,7 @@
    "title": "Only Route Europe",
    "thumb": "https://yt3.ggpht.com/UFlyQqExqMZNYtzINITh-uTXhO95Q31XKSl-t3vLagdm3o2qLAashp5opgyqYzaYkbP9mzCw=s88-c-k-c0x00ffffff-no-rj",
    "subs": 2,
-   "views": 3410,
+   "views": 3409,
    "videos": 6,
    "recent": [
     {
