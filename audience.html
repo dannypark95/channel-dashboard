@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<title>Audience</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --s1: #257de0; --s0: #999999; --good: #008a17; --warn: #b26a00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --s1: #338ced; --s0: #777777; --good: #0aac23; --warn: #d28e05;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 14px 14px 80px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 10px; }
+h1 { font-size: 19px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 2px; }
+a { color: inherit; }
+.muted { color: var(--ink2); }
+.small { font-size: 12.5px; }
+.spacer { flex: 1; }
+button, input { font: inherit; color: var(--ink); }
+button { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+button.primary { background: var(--ink); color: var(--page); border-color: var(--ink); font-weight: 600; }
+input { padding: 8px 12px; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); min-height: 40px; width: 100%; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; }
+.chip { padding: 6px 12px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--border); background: var(--surface);
+  cursor: pointer; min-height: 36px; flex: none; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); font-weight: 600; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 45%), 1fr)); gap: 10px; margin-bottom: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.tile b { display: block; font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+.two > .card { margin-bottom: 0; }
+.two { margin-bottom: 12px; }
+.row { display: grid; grid-template-columns: 64px 1fr 56px; align-items: center; gap: 8px; padding: 3px 0; }
+.row.wide { grid-template-columns: 120px 1fr 64px; }
+.track { height: 14px; border-radius: 4px; background: transparent; position: relative; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.fill.f { background: var(--s0); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 14px; margin: 6px 0 2px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.scroll { overflow-x: auto; margin: 0 -14px; padding: 0 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; }
+th, td { padding: 8px 8px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { font-size: 12px; font-weight: 600; color: var(--ink2); cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--surface); }
+th[aria-sort] { color: var(--ink); }
+td.t, th.t { text-align: left; white-space: normal; min-width: 220px; }
+td.d, th.d { text-align: left; }
+tr:last-child td { border-bottom: 0; }
+td .tag { font-size: 11.5px; color: var(--ink2); border: 1px solid var(--border); border-radius: 6px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+svg text { fill: var(--ink2); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--page); border-radius: 8px; padding: 5px 9px;
+  font-size: 12.5px; white-space: nowrap; transform: translate(-50%, -120%); display: none; z-index: 3; }
+.chart { position: relative; }
+.unlock { max-width: 420px; margin: 12vh auto 0; display: grid; gap: 10px; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const REPO = "dannypark95/channel-board-data", FILE = "analytics.json";
+let token = localStorage.getItem("boardToken") || "";
+let data = null, handle = localStorage.getItem("audChannel") || "@onlyroute-korea";
+let sort = { key: "date", dir: -1 };
+const app = document.getElementById("app");
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+const svg = (tag, attrs, ...kids) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  for (const k of kids.flat()) if (k) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+};
+const n = x => (x === null || x === undefined) ? "–" : Number(x).toLocaleString("en-US");
+const pct = (x, d = 0) => (x === null || x === undefined || isNaN(x)) ? "–" : Number(x).toFixed(d) + "%";
+// Dates are shown in Korean time, since that is when the videos are scheduled.
+const kst = iso => new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString();
+const day = iso => kst(iso).slice(0, 10);
+const dayTime = iso => kst(iso).slice(0, 16).replace("T", " ");
+
+function unlock(msg) {
+  app.replaceChildren(el("div", { class: "unlock" },
+    el("h1", {}, "Audience"),
+    el("p", { class: "muted" }, "The numbers live in a private GitHub repository. Paste the same access token you use for the content board. It is stored only on this device."),
+    msg ? el("p", { class: "small", style: "color:var(--warn)" }, msg) : null,
+    (() => { const i = el("input", { type: "password", placeholder: "Access token", autocomplete: "off" });
+      const go = () => { token = i.value.trim(); if (token) { localStorage.setItem("boardToken", token); start(); } };
+      i.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+      return el("div", { style: "display:grid;gap:8px" }, i, el("button", { class: "primary", onclick: go }, "Unlock")); })()));
+}
+
+async function start() {
+  if (!token) return unlock("");
+  app.replaceChildren(el("p", { class: "muted" }, "Loading…"));
+  let r;
+  try {
+    r = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}?t=${Date.now()}`,
+      { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" }, cache: "no-store" });
+  } catch { return app.replaceChildren(el("p", {}, "Could not reach GitHub. Check the connection and reload.")); }
+  if (r.status === 401 || r.status === 403) { localStorage.removeItem("boardToken"); token = ""; return unlock("That token was not accepted."); }
+  if (r.status === 404) return app.replaceChildren(el("p", {}, "No audience data has been saved yet. It is written once a day."));
+  if (!r.ok) return app.replaceChildren(el("p", {}, "GitHub answered with an error (" + r.status + "). Try again in a minute."));
+  data = await r.json();
+  if (!data.channels[handle]) handle = Object.keys(data.channels)[0];
+  render();
+}
+
+function bars(rows, wide) {           // rows: [label, value, text]
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return rows.map(([label, v, text]) => el("div", { class: "row" + (wide ? " wide" : "") },
+    el("span", { class: "small" }, label),
+    el("div", { class: "track" }, el("div", { class: "fill", style: `width:${(v / max * 100).toFixed(1)}%` })),
+    el("span", { class: "num small" }, text)));
+}
+
+function ageChart(demo) {
+  const ages = ["13-17", "18-24", "25-34", "35-44", "45-54", "55-64", "65-"];
+  const by = {}; for (const [a, g, p] of demo) (by[a.replace("age", "")] ??= {})[g] = p;
+  const max = Math.max(1, ...ages.map(a => Math.max(by[a]?.male || 0, by[a]?.female || 0)));
+  const share = g => demo.filter(d => d[1] === g).reduce((s, d) => s + d[2], 0);
+  const box = el("div", {});
+  box.append(el("div", { class: "legend small" },
+    el("span", {}, el("i", { style: "background:var(--s1)" }), "Men " + pct(share("male"), 1)),
+    el("span", {}, el("i", { style: "background:var(--s0)" }), "Women " + pct(share("female"), 1))));
+  for (const a of ages) {
+    const m = by[a]?.male || 0, f = by[a]?.female || 0;
+    box.append(el("div", { class: "row", title: `${a}: men ${m}%, women ${f}%` },
+      el("span", { class: "small" }, a === "65-" ? "65+" : a),
+      el("div", { style: "display:grid;gap:2px" },
+        el("div", { class: "track" }, el("div", { class: "fill", style: `width:${(m / max * 100).toFixed(1)}%` })),
+        el("div", { class: "track", style: "height:6px" }, el("div", { class: "fill f", style: `width:${(f / max * 100).toFixed(1)}%` }))),
+      el("span", { class: "num small" }, pct(m, 1))));
+  }
+  return box;
+}
+
+function lineChart(days) {
+  const W = Math.max(320, Math.min(1000, app.clientWidth - 30)), H = 220, L = 44, R = 10, T = 10, B = 24;
+  const max = Math.max(1, ...days.map(d => d[1]));
+  const step = Math.pow(10, Math.floor(Math.log10(max))); const top = Math.ceil(max / step) * step;
+  const x = i => L + (days.length < 2 ? 0 : i * (W - L - R) / (days.length - 1));
+  const y = v => T + (H - T - B) * (1 - v / top);
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Views per day" });
+  for (let g = 0; g <= 4; g++) {
+    const v = top * g / 4;
+    s.append(svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1 }),
+      svg("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, v >= 1000 ? (v / 1000) + "k" : String(v)));
+  }
+  const every = Math.ceil(days.length / 7);
+  days.forEach((d, i) => { if (i % every === 0 || i === days.length - 1) s.append(svg("text", { x: x(i), y: H - 6, "text-anchor": i === days.length - 1 ? "end" : "middle" }, d[0].slice(5))); });
+  s.append(svg("polyline", { points: days.map((d, i) => x(i) + "," + y(d[1])).join(" "), fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round" }));
+  const dot = svg("circle", { r: 5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" });
+  const rule = svg("line", { y1: T, y2: H - B, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+  s.append(rule, dot);
+  const tip = el("div", { class: "tip" });
+  const wrap = el("div", { class: "chart" }, s, tip);
+  const move = e => {
+    const b = s.getBoundingClientRect(), px = ((e.touches ? e.touches[0].clientX : e.clientX) - b.left) / b.width * W;
+    const i = Math.max(0, Math.min(days.length - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, days.length - 1)))));
+    const d = days[i];
+    dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(d[1])); dot.setAttribute("visibility", "visible");
+    rule.setAttribute("x1", x(i)); rule.setAttribute("x2", x(i)); rule.setAttribute("visibility", "visible");
+    tip.textContent = `${d[0]} · ${n(d[1])} views · +${d[2]} subscribers`;
+    tip.style.display = "block"; tip.style.left = Math.min(Math.max(x(i) / W * b.width, 90), b.width - 90) + "px"; tip.style.top = (y(d[1]) / H * b.height) + "px";
+  };
+  const out = () => { tip.style.display = "none"; dot.setAttribute("visibility", "hidden"); rule.setAttribute("visibility", "hidden"); };
+  s.addEventListener("mousemove", move); s.addEventListener("touchstart", move, { passive: true }); s.addEventListener("touchmove", move, { passive: true });
+  s.addEventListener("mouseleave", out);
+  return wrap;
+}
+
+const COLS = [
+  ["date", "Uploaded (KST)", "d", v => v.publishedAt],
+  ["title", "Video", "t", v => v.title],
+  ["views", "Views", "", v => v.viewsNow],
+  ["avgPct", "Watched through", "", v => v.a ? v.a.avgPct : -1],
+  ["stay", "Stayed, not swiped", "", v => v.a && v.a.views ? v.a.engaged / v.a.views * 100 : -1],
+  ["likes", "Likes", "", v => v.likesNow],
+  ["comments", "Comments", "", v => v.commentsNow],
+  ["subs", "New subscribers", "", v => v.a ? v.a.subs : -1],
+  ["shares", "Shares", "", v => v.a ? v.a.shares : -1],
+];
+
+function videoTable(videos) {
+  const col = COLS.find(c => c[0] === sort.key);
+  const rows = [...videos].sort((a, b) => { const x = col[3](a), y = col[3](b); return (x > y ? 1 : x < y ? -1 : 0) * sort.dir; });
+  const head = el("tr", {}, COLS.map(([k, label, cls]) => el("th", { class: cls, "aria-sort": sort.key === k ? (sort.dir > 0 ? "ascending" : "descending") : null,
+    onclick: () => { sort = { key: k, dir: sort.key === k ? -sort.dir : (k === "title" ? 1 : -1) }; render(); } }, label + (sort.key === k ? (sort.dir > 0 ? " ▲" : " ▼") : ""))));
+  const body = rows.map(v => {
+    const a = v.a, future = new Date(v.publishedAt) > new Date();
+    return el("tr", {},
+      el("td", { class: "d", title: dayTime(v.publishedAt) + " KST" }, day(v.publishedAt)),
+      el("td", { class: "t" }, el("a", { href: "https://youtu.be/" + v.id, target: "_blank", rel: "noopener" }, v.title),
+        v.privacy !== "public" ? el("span", { class: "tag" }, future ? "scheduled" : v.privacy) : null),
+      el("td", {}, n(v.viewsNow)),
+      el("td", {}, a ? pct(a.avgPct) : "–"),
+      el("td", {}, a && a.views ? pct(a.engaged / a.views * 100) : "–"),
+      el("td", {}, n(v.likesNow)), el("td", {}, n(v.commentsNow)),
+      el("td", {}, a ? n(a.subs) : "–"), el("td", {}, a ? n(a.shares) : "–"));
+  });
+  return el("div", { class: "scroll" }, el("table", {}, el("thead", {}, head), el("tbody", {}, body)));
+}
+
+const LABEL = { SHORTS: "Shorts feed", YT_SEARCH: "YouTube search", SUBSCRIBER: "Subscriptions", YT_OTHER_PAGE: "Other YouTube pages",
+  YT_CHANNEL: "Channel page", NOTIFICATION: "Notifications", HASHTAGS: "Hashtags", EXT_URL: "Outside YouTube", NO_LINK_OTHER: "Direct or unknown",
+  PLAYLIST: "Playlists", SOUND_PAGE: "Sound page", MOBILE: "Phone", DESKTOP: "Computer", TABLET: "Tablet", TV: "TV", GAME_CONSOLE: "Console" };
+const share = rows => { const t = rows.reduce((s, r) => s + r[1], 0) || 1; return rows.slice(0, 6).map(r => [LABEL[r[0]] || r[0], r[1], pct(r[1] / t * 100, r[1] / t < 0.1 ? 1 : 0)]); };
+
+function render() {
+  const c = data.channels[handle];
+  const chips = el("div", { class: "chips" }, Object.entries(data.channels).map(([h, ch]) =>
+    el("button", { class: "chip", "aria-pressed": String(h === handle), onclick: () => { handle = h; localStorage.setItem("audChannel", h); render(); } }, ch.title || h)));
+  const head = el("header", {}, el("h1", {}, "Audience"),
+    el("span", { class: "muted small" }, `Since ${data.start} · updated ${dayTime(data.updated)} KST · YouTube's own figures run about two days behind`),
+    el("span", { class: "spacer" }), el("a", { class: "muted small", href: "board.html" }, "Content board"), el("a", { class: "muted small", href: "index.html" }, "Channels"));
+  if (c.error) return app.replaceChildren(head, chips, el("p", {}, "This channel's numbers could not be read on the last refresh. The sign-in for it may need renewing."));
+  const t = c.total || {};
+  const tiles = el("div", { class: "tiles" },
+    el("div", { class: "tile" }, el("span", { class: "muted small" }, "Subscribers"), el("b", {}, n(c.subscribers))),
+    el("div", { class: "tile" }, el("span", { class: "muted small" }, "Views"), el("b", {}, n(c.viewsAll))),
+    el("div", { class: "tile" }, el("span", { class: "muted small" }, "Watched through, average"), el("b", {}, pct(t.avgPct))),
+    el("div", { class: "tile" }, el("span", { class: "muted small" }, "Stayed, not swiped"), el("b", {}, t.views ? pct(t.engaged / t.views * 100) : "–")));
+  const noDemo = !c.demo || !c.demo.length;
+  app.replaceChildren(head, chips, tiles,
+    el("div", { class: "two" },
+      el("div", { class: "card" }, el("h2", {}, "Viewers by age and gender"), el("p", { class: "muted small", style: "margin:0 0 6px" }, "Share of all viewers. Blue is men, grey is women."),
+        noDemo ? el("p", { class: "muted" }, "YouTube has not shared age data for this channel yet; it needs more viewers.") : ageChart(c.demo)),
+      el("div", { class: "card" }, el("h2", {}, "Where views come from"), bars(share(c.traffic || []), true),
+        el("h2", { style: "margin-top:12px" }, "Device"), bars(share(c.device || []), true),
+        el("h2", { style: "margin-top:12px" }, "Country"), bars(share(c.country || []), true))),
+    el("div", { class: "card" }, el("h2", {}, "Views per day"), (c.days || []).length ? lineChart(c.days) : el("p", { class: "muted" }, "No daily figures yet.")),
+    el("div", { class: "card" }, el("h2", {}, "Videos"),
+      el("p", { class: "muted small", style: "margin:0 0 6px" }, "Tap a column heading to sort. “Watched through” is how much of the video the average viewer saw; over 100% means people replayed it. “Stayed, not swiped” is the share of feed viewers who kept watching. A dash means YouTube has not reported it yet."),
+      videoTable(c.videos || [])));
+}
+start();
+</script>
+</body>
+</html>

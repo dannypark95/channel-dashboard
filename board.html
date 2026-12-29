@@ -613,6 +613,7 @@ function render() {
       el("div", { class: "bar" },
         el("div", { class: "tabs", id: "tabs", role: "tablist" }),
         el("div", { class: "tools" }, search,
+          el("button", { onclick: () => { location.href = "audience.html"; } }, "Audience"),
           PREVIEW ? null : el("button", { onclick: () => { localStorage.removeItem("boardToken"); token = ""; board = null; unlockScreen(""); status(""); } }, "Lock")),
         el("div", { class: "chips", id: "chips", style: "grid-column:1/-1" })),
       el("div", { id: "markets" }),
