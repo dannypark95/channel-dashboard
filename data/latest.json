@@ -1,5 +1,5 @@
 {
- "updated": 1798517936,
+ "updated": 1798518728,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,15 +14,15 @@
      "id": "4RT3Tpsv3Es",
      "title": "새해 첫 해, 서울에서 몇 시에 출발해야 볼 수 있을까",
      "published": "2026-12-29T04:14:44Z",
-     "views": 0,
+     "views": 12,
      "likes": 0,
-     "comments": 0
+     "comments": 1
     },
     {
      "id": "jMPf65wv2Fw",
      "title": "서울에서 부산까지, 걸어가면 며칠 걸릴까",
      "published": "2026-12-28T10:00:31Z",
-     "views": 2606,
+     "views": 2619,
      "likes": 8,
      "comments": 1
     },
@@ -30,7 +30,7 @@
      "id": "RaOcD9PU2uo",
      "title": "기름값 5만 원으로, 서울에서 어디까지 다녀올 수 있을까",
      "published": "2026-12-27T10:00:20Z",
-     "views": 1397,
+     "views": 1396,
      "likes": 3,
      "comments": 0
     },
@@ -94,7 +94,7 @@
      "id": "PpVatbdKE-0",
      "title": "서울에서 부산까지, 통행료 안 내고 가면 이득일까",
      "published": "2026-12-15T10:00:38Z",
-     "views": 38760,
+     "views": 38761,
      "likes": 78,
      "comments": 31
     },
@@ -110,7 +110,7 @@
      "id": "4V0q8REo2TU",
      "title": "서울에서 부산까지, 시내버스만 타고 가면",
      "published": "2026-12-13T05:55:25Z",
-     "views": 20281,
+     "views": 20282,
      "likes": 68,
      "comments": 14
     },
@@ -134,6 +134,12 @@
    "comments": [
     {
      "author": "@onlyroute-korea",
+     "text": "해맞이 다녀오신 분들, 그날 길은 어땠나요?\n간절곶 일출 7시 31분은 한국천문연구원 발표입니다. 호미곶은 포항 기준 7시 33분, 정동진은 강릉 기준 7시 40분으로 계산했습니다.\n소요 시간은 네이버 지도(12월 29일 낮, 서울역 출발) 기준으로 간절곶 4시간 49분, 호미곶 4시간 28분, 정동진 3시간 12분입니다.\n일출 30분 전 도착으로 계산해 간절곶은 새벽 2시 10분, 호미곶은 2시 반, 정동진은 4시 출발입니다.\n해맞이 날에는 길이 훨씬 막히니 더 일찍 나서세요. 안전 운전하세요!",
+     "published": "2026-12-29T04:21:27Z",
+     "videoId": "4RT3Tpsv3Es"
+    },
+    {
+     "author": "@onlyroute-korea",
      "text": "여러분이라면 어디까지 걸어 보시겠어요?\n960리는 한국민족문화대백과, 380km와 열나흘 길은 신문 기사 기준입니다. 숙박지 순서는 신정일 《영남대로》 목차를 따랐습니다.\n지도의 선은 그 숙박지를 지금의 길로 이은 것이라 약 430km로 옛길보다 깁니다.\n문경새재는 영남 선비들이 과거를 보러 넘던 고개로 알려져 있습니다.\n요즘 걸은 분들의 기록은 14일에서 17일 사이였습니다.",
      "published": "2026-12-28T16:27:26Z",
      "videoId": "jMPf65wv2Fw"
@@ -155,12 +161,6 @@
      "text": "부산기준 울산.창원.김해.경주.진주.고성은 국도로 갈만한대 그 이후는 어후... 고속도로타자",
      "published": "2026-12-23T21:21:20Z",
      "videoId": "PpVatbdKE-0"
-    },
-    {
-     "author": "@민주-i7x",
-     "text": "옥천 후게소 로또시라",
-     "published": "2026-12-22T10:07:59Z",
-     "videoId": "GzZnYDUXKoc"
     }
    ]
   },
@@ -324,14 +324,14 @@
    "title": "털뭉치센터",
    "thumb": "https://yt3.ggpht.com/bQWG5whoF2EuDSsiRTACIAQaxlhUUUvqI-ZPqMuhnH7FoRrWX4ALyoxptCoZ_YKi0Rw95kho=s88-c-k-c0x00ffffff-no-rj",
    "subs": 9,
-   "views": 9310,
+   "views": 9309,
    "videos": 7,
    "recent": [
     {
      "id": "3A1uaG8rgWI",
      "title": "강아지한테 손가락 욕 하면 생기는일",
      "published": "2026-12-12T18:03:43Z",
-     "views": 1278,
+     "views": 1277,
      "likes": 5,
      "comments": 0
     },
