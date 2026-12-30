@@ -1,5 +1,5 @@
 {
- "updated": 1798597278,
+ "updated": 1798598063,
  "channels": [
   {
    "handle": "@onlyroute-korea",
@@ -14,7 +14,7 @@
      "id": "4RT3Tpsv3Es",
      "title": "새해 첫 해, 서울에서 몇 시에 출발해야 볼 수 있을까",
      "published": "2026-12-29T04:14:44Z",
-     "views": 1310,
+     "views": 1305,
      "likes": 6,
      "comments": 1
     },
@@ -22,7 +22,7 @@
      "id": "jMPf65wv2Fw",
      "title": "서울에서 부산까지, 걸어가면 며칠 걸릴까",
      "published": "2026-12-28T10:00:31Z",
-     "views": 3124,
+     "views": 3135,
      "likes": 14,
      "comments": 1
     },
@@ -62,15 +62,15 @@
      "id": "GzZnYDUXKoc",
      "title": "서울에서 부산까지, 휴게소를 전부 들르면 몇 시간 걸릴까",
      "published": "2026-12-19T10:45:55Z",
-     "views": 4375,
-     "likes": 15,
+     "views": 4372,
+     "likes": 14,
      "comments": 3
     },
     {
      "id": "mIlOaxlGrcw",
      "title": "제주도에 내 차 가져가면 이득일까",
      "published": "2026-12-18T10:00:17Z",
-     "views": 3722,
+     "views": 3720,
      "likes": 10,
      "comments": 3
     },
@@ -280,7 +280,7 @@
      "id": "8-EQXz1nkdA",
      "title": "Three countries in 42 seconds: the country speedrun",
      "published": "2026-12-14T18:00:07Z",
-     "views": 453,
+     "views": 454,
      "likes": 3,
      "comments": 0
     },
